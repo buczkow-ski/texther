@@ -53,7 +53,7 @@ private:
   std::condition_variable workers_cv_;
   std::mutex active_socks_mutex_;
   std::set<Socket*> active_socks_;
-  std::jthread acceptor_;
+  std::thread acceptor_;
 
   GuardFn guard_;
   Router router_;

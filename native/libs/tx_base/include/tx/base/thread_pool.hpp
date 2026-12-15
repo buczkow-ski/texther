@@ -30,7 +30,7 @@ private:
   std::condition_variable cv_;
   std::queue<std::function<void()>> queue_;
   bool stopping_ = false;
-  std::vector<std::jthread> workers_;
+  std::vector<std::thread> workers_;
 };
 
 } // namespace tx

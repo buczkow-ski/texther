@@ -32,7 +32,7 @@ Result<uint16_t> HttpServer::start(uint16_t port) {
   listener_ = std::move(sock.value());
   port_ = actual_port;
   running_.store(true, std::memory_order_release);
-  acceptor_ = std::jthread([this]() { accept_loop(); });
+  acceptor_ = std::thread([this]() { accept_loop(); });
   return port_;
 }
 

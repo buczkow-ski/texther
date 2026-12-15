@@ -74,7 +74,7 @@ void SingleInstanceLock::release() {
 
 struct ParentWatcher::Impl {
   std::atomic<bool> stop_flag{false};
-  std::jthread thread;
+  std::thread thread;
 };
 
 ParentWatcher::ParentWatcher() : impl_(std::make_unique<Impl>()) {}
@@ -84,7 +84,7 @@ void ParentWatcher::start(uint32_t parent_pid, std::function<void()> on_parent_e
   stop();
   if (parent_pid == 0) return;
   impl_->stop_flag.store(false, std::memory_order_release);
-  impl_->thread = std::jthread([this, parent_pid, cb = std::move(on_parent_exit)]() {
+  impl_->thread = std::thread([this, parent_pid, cb = std::move(on_parent_exit)]() {
     const int kq = ::kqueue();
     if (kq < 0) return;
     struct kevent ev{};

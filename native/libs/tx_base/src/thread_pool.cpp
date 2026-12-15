@@ -33,6 +33,9 @@ void ThreadPool::shutdown() {
     stopping_ = true;
   }
   cv_.notify_all();
+  for (auto& w : workers_) {
+    if (w.joinable()) w.join();
+  }
   workers_.clear();
 }
 

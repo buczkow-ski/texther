@@ -36,7 +36,7 @@ struct FocusWatcher::Impl {
   std::mutex mutex;
   FocusInfo current;
   std::atomic<bool> running{false};
-  std::jthread thread;
+  std::thread thread;
 };
 
 FocusWatcher::FocusWatcher() : impl_(std::make_unique<Impl>()) {}
@@ -46,7 +46,7 @@ void FocusWatcher::start(std::function<void(const FocusInfo&)> on_change) {
   stop();
   impl_->running.store(true, std::memory_order_release);
   impl_->current = query_current_focus();
-  impl_->thread = std::jthread([this, cb = std::move(on_change)]() {
+  impl_->thread = std::thread([this, cb = std::move(on_change)]() {
     while (impl_->running.load(std::memory_order_acquire)) {
       auto next = query_current_focus();
       bool changed = false;
