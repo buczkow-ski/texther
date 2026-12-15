@@ -85,7 +85,8 @@ didCompleteWithError:(NSError*)error {
   (void)task;
   if (error != nil && !self.failed) {
     self.failed = true;
-    *self.errorOut = tx::make_error("INTERNAL", error.localizedDescription.UTF8String ?: "NSURLSession error");
+    const char* msg = error.localizedDescription.UTF8String;
+    *self.errorOut = tx::make_error("INTERNAL", msg ? msg : "NSURLSession error");
   }
   dispatch_semaphore_signal(self.doneSem);
 }
