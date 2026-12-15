@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "lib-exposure-flash-hit",
+  "name": "Exposure Flash Hit",
+  "mode": "in-out",
+  "durationSec": 0.48,
+  "requiredEffects": [
+    "AE.ADBE Brightness & Contrast 2",
+    "AE.ADBE Gaussian Blur 2",
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "effect.AE.ADBE Brightness & Contrast 2.brightness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.18,
+          "v": {
+            "abs": 90
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Gaussian Blur 2.blurriness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.18,
+          "v": {
+            "abs": 18
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.22,
+          "v": {
+            "mul": 1.06
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    }
+  ],
+  "previewClass": "flash",
+  "previewKeyframes": "tx-lib-flash"
+}

@@ -1,0 +1,19 @@
+{
+  "lang": "id",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 75,
+      "text": "perbaiki warna"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 140,
+      "text": "kecilkan musik"
+    },
+    {
+      "tcSec": 190,
+      "text": "potong jeda"
+    }
+  ]
+}

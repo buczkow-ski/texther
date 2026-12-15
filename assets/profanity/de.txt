@@ -1,0 +1,11 @@
+# Texther profanity list — de (German)
+# Source: LDNOOBW (https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/25e6799b44a0921f95382e60072009b408135361/de, commit 25e6799b44a0921f95382e60072009b408135361) + Texther starter curation
+# License: CC-BY-4.0 (LDNOOBW) / MIT (Texther additions)
+
+scheiss*
+scheiß*
+fick*
+arschloch*
+hurensohn
+verdammt
+miststück

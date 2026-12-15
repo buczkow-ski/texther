@@ -1,0 +1,10 @@
+# Texther profanity list — id (Indonesian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+anjing
+bangsat
+kontol
+memek
+bajingan
+brengsek

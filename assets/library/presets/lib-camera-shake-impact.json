@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "id": "lib-camera-shake-impact",
+  "name": "Camera Shake Impact",
+  "mode": "in-out",
+  "durationSec": 0.56,
+  "requiredEffects": [
+    "AE.ADBE Motion",
+    "AE.ADBE Gaussian Blur 2"
+  ],
+  "channels": [
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.125,
+          "v": {
+            "rel": [
+              -0.038,
+              0.0266
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.25,
+          "v": {
+            "rel": [
+              0.02812,
+              -0.03268
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.375,
+          "v": {
+            "rel": [
+              -0.0247,
+              -0.00456
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "rel": [
+              0.01824,
+              0.0247
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.625,
+          "v": {
+            "rel": [
+              -0.011779999999999999,
+              -0.01596
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.75,
+          "v": {
+            "rel": [
+              0.0095,
+              0.00152
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.875,
+          "v": {
+            "rel": [
+              -0.00342,
+              0.00798
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.13,
+          "v": {
+            "mul": 1.18
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "motion.rotation",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": 0
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.12,
+          "v": {
+            "rel": -2
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.25,
+          "v": {
+            "rel": 1.7
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.48,
+          "v": {
+            "rel": -0.64
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": 0
+          },
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Gaussian Blur 2.blurriness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.12,
+          "v": {
+            "abs": 20
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    }
+  ],
+  "previewClass": "shake",
+  "previewKeyframes": "tx-lib-shake"
+}

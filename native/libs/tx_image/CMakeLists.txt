@@ -1,0 +1,22 @@
+# spec: NATIVE_STACK §2, §3, §6.4, §7
+if(APPLE AND NOT TEXTHER_PORTABLE_ONLY)
+  set(TX_IMAGE_SOURCES src/png_codec_mac.mm)
+else()
+  set(TX_IMAGE_SOURCES src/png_codec.cpp)
+endif()
+
+add_library(tx_image STATIC ${TX_IMAGE_SOURCES})
+target_include_directories(tx_image PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(tx_image PUBLIC tx_base)
+target_compile_features(tx_image PUBLIC cxx_std_20)
+tx_set_warnings(tx_image)
+
+if(WIN32 AND NOT TEXTHER_PORTABLE_ONLY)
+  target_link_libraries(tx_image PRIVATE windowscodecs ole32)
+  target_compile_definitions(tx_image PRIVATE TX_HAVE_WIC=1)
+elseif(APPLE AND NOT TEXTHER_PORTABLE_ONLY)
+  find_library(IMAGEIO_FW ImageIO REQUIRED)
+  find_library(COREGRAPHICS_FW CoreGraphics REQUIRED)
+  find_library(FOUNDATION_FW Foundation REQUIRED)
+  target_link_libraries(tx_image PRIVATE ${IMAGEIO_FW} ${COREGRAPHICS_FW} ${FOUNDATION_FW})
+endif()

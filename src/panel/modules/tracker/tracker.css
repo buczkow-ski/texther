@@ -1,0 +1,36 @@
+/* spec: UI_DESIGN §6 — Tracker tab styles */
+.tx-tool-tracker {
+  gap: var(--tx-space-5);
+}
+
+.tx-tool-tracker__preview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--tx-radius-sm);
+  background: var(--tx-surface-0);
+}
+
+.tx-tool-tracker__frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tx-tool-tracker__canvas-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.tx-tool-tracker__actions {
+  gap: var(--tx-space-3);
+}
+
+.tx-tool-tracker__actions > .tx-btn {
+  flex: 1;
+  min-width: 0;
+}

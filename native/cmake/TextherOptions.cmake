@@ -1,0 +1,48 @@
+# spec: NATIVE_STACK §3
+option(TEXTHER_BUILD_HELPER "Build TextherHelper executable and platform libs" ON)
+option(TEXTHER_BUILD_TESTS "Build native unit tests and register CTest targets" ON)
+set(TEXTHER_GPU "AUTO" CACHE STRING "GPU backend: AUTO, VULKAN, METAL, NONE")
+set_property(CACHE TEXTHER_GPU PROPERTY STRINGS AUTO VULKAN METAL NONE)
+
+if(WIN32)
+  option(TEXTHER_GGML_CPU_VARIANTS "Build ggml runtime-dispatched CPU variants" ON)
+else()
+  option(TEXTHER_GGML_CPU_VARIANTS "Build ggml runtime-dispatched CPU variants" OFF)
+endif()
+
+option(TEXTHER_BUILD_PREMIERE_SDK_PLUGINS "Build optional Adobe Premiere Pro C++ SDK plug-ins" OFF)
+option(TEXTHER_BUILD_ES_LIB_STANDALONE "Build TX_ExtendScriptLib using clean-room ABI header without SDK" OFF)
+option(TEXTHER_PORTABLE_ONLY "Build only OS-independent native libraries and their tests" OFF)
+option(TEXTHER_WERROR "Treat compiler warnings as errors on Texther targets" OFF)
+set(TEXTHER_SANITIZE "" CACHE STRING "Semicolon-separated sanitizers (e.g. address;undefined)")
+
+# Resolve TEXTHER_GPU=AUTO
+set(TEXTHER_GPU_RESOLVED "${TEXTHER_GPU}")
+if(TEXTHER_PORTABLE_ONLY)
+  set(TEXTHER_GPU_RESOLVED "NONE")
+elseif(TEXTHER_GPU STREQUAL "AUTO")
+  if(APPLE)
+    set(TEXTHER_GPU_RESOLVED "METAL")
+  elseif(WIN32)
+    find_package(Vulkan COMPONENTS glslc QUIET)
+    if(Vulkan_FOUND)
+      set(TEXTHER_GPU_RESOLVED "VULKAN")
+    else()
+      set(TEXTHER_GPU_RESOLVED "NONE")
+    endif()
+  else()
+    set(TEXTHER_GPU_RESOLVED "NONE")
+  endif()
+endif()
+
+message(STATUS "Texther GPU backend: ${TEXTHER_GPU_RESOLVED} (requested: ${TEXTHER_GPU})")
+message(STATUS "Texther portable-only: ${TEXTHER_PORTABLE_ONLY}, ggml CPU variants: ${TEXTHER_GGML_CPU_VARIANTS}")
+
+# Platform install bin subdir
+if(WIN32)
+  set(TEXTHER_INSTALL_PLAT "win-x64")
+elseif(APPLE)
+  set(TEXTHER_INSTALL_PLAT "macos")
+else()
+  set(TEXTHER_INSTALL_PLAT "linux")
+endif()

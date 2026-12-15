@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "lib-slide-up-reveal",
+  "name": "Slide Up Reveal",
+  "mode": "in",
+  "durationSec": 0.6,
+  "requiredEffects": [
+    "AE.ADBE Motion",
+    "AE.ADBE Linear Wipe",
+    "AE.ADBE Opacity"
+  ],
+  "channels": [
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0.14
+            ]
+          },
+          "ease": "easeOutQuint"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "easeOutQuint"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Linear Wipe.transition completion",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 100
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.8,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "opacity.opacity",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 0
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 0.45,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "slide",
+  "previewKeyframes": "tx-lib-slide"
+}

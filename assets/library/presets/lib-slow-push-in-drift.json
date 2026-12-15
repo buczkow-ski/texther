@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "lib-slow-push-in-drift",
+  "name": "Slow Push-In Drift",
+  "mode": "in",
+  "durationSec": 5.5,
+  "requiredEffects": [
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1.16
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    },
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              -0.038,
+              0.016
+            ]
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "zoom-in",
+  "previewKeyframes": "tx-lib-zoom-in"
+}

@@ -1,0 +1,57 @@
+/* spec: UI_DESIGN §6 — Zoom tab styles */
+.tx-tool-zoom {
+  gap: var(--tx-space-5);
+}
+
+.tx-tool-zoom__preview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--tx-radius-s);
+  background: var(--tx-bg-0);
+}
+
+.tx-tool-zoom__frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tx-tool-zoom__canvas-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.tx-tool-zoom__sfx-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tx-space-2) var(--tx-space-4);
+  margin-top: calc(-1 * var(--tx-space-3));
+  color: var(--tx-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-tool-zoom__sfx-last {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: var(--tx-radius-m);
+  padding: var(--tx-space-1) var(--tx-space-3);
+  color: var(--tx-accent-hover);
+  background: var(--tx-accent-soft);
+}
+
+.tx-tool-zoom__actions {
+  gap: var(--tx-space-3);
+}
+
+.tx-tool-zoom__actions > .tx-btn {
+  flex: 1;
+  min-width: 0;
+}

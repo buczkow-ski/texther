@@ -1,0 +1,4 @@
+/* spec: UI_DESIGN §6 — Paste Image tab styles */
+.tx-tool-paste {
+  gap: var(--tx-space-5);
+}

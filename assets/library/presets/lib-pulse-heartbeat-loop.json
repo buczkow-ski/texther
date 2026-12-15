@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "lib-pulse-heartbeat-loop",
+  "name": "Pulse Heartbeat Loop",
+  "mode": "loop",
+  "durationSec": 1.18,
+  "requiredEffects": [
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.12,
+          "v": {
+            "mul": 1.12
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.25,
+          "v": {
+            "mul": 1
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.36,
+          "v": {
+            "mul": 1.065
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.57,
+          "v": {
+            "mul": 1
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "pulse",
+  "previewKeyframes": "tx-lib-pulse"
+}

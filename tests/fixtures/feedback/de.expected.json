@@ -1,0 +1,19 @@
+{
+  "lang": "de",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 65,
+      "text": "Farbe korrigieren"
+    },
+    {
+      "tcSec": 130,
+      "endSec": 150,
+      "text": "Musik leiser"
+    },
+    {
+      "tcSec": 3725,
+      "text": "Schnitt prüfen"
+    }
+  ]
+}

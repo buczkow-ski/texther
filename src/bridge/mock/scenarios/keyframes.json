@@ -1,0 +1,96 @@
+{
+  "name": "keyframes",
+  "projectName": "Keyframes_Demo.prproj",
+  "projectPath": "/projects/Keyframes_Demo.prproj",
+  "documentID": "doc-kf-001",
+  "activeSequenceId": "seq-kf",
+  "items": [
+    { "nodeId": "pi-k1", "name": "ClipA.mp4", "mediaPath": "/media/ClipA.mp4", "type": "clip" },
+    { "nodeId": "pi-k2", "name": "ClipB.mp4", "mediaPath": "/media/ClipB.mp4", "type": "clip" },
+    { "nodeId": "pi-k3", "name": "ClipC.mp4", "mediaPath": "/media/ClipC.mp4", "type": "clip" }
+  ],
+  "sequences": [
+    {
+      "sequenceId": "seq-kf",
+      "name": "Keyframes Test",
+      "timebase": "10160640000",
+      "width": 1920,
+      "height": 1080,
+      "audioSampleRate": 48000,
+      "playheadTicks": "254016000000",
+      "videoTracks": [
+        {
+          "name": "V1",
+          "clips": [
+            {
+              "nodeId": "kf-c1",
+              "name": "ClipA.mp4",
+              "startTicks": "0",
+              "endTicks": "1270080000000",
+              "projectItemNodeId": "pi-k1",
+              "mediaPath": "/media/ClipA.mp4",
+              "selected": true,
+              "components": [
+                {
+                  "displayName": "Motion",
+                  "matchName": "AE.ADBE Motion",
+                  "params": [
+                    {
+                      "displayName": "Position",
+                      "timeVarying": true,
+                      "value": [0.5, 0.5],
+                      "keys": [
+                        { "ticks": "0", "value": [0.4, 0.5] },
+                        { "ticks": "254016000000", "value": [0.6, 0.5] }
+                      ]
+                    },
+                    {
+                      "displayName": "Scale",
+                      "timeVarying": true,
+                      "value": 100,
+                      "keys": [
+                        { "ticks": "0", "value": 100 },
+                        { "ticks": "254016000000", "value": 150 }
+                      ]
+                    },
+                    { "displayName": "Rotation", "value": 0 },
+                    { "displayName": "Anchor Point", "value": [0.5, 0.5] }
+                  ]
+                },
+                {
+                  "displayName": "Opacity",
+                  "matchName": "AE.ADBE Opacity",
+                  "params": [{ "displayName": "Opacity", "value": 100 }]
+                },
+                {
+                  "displayName": "Time Remapping",
+                  "matchName": "AE.ADBE TimeRemapping",
+                  "params": [{ "displayName": "Speed", "value": 100 }]
+                }
+              ]
+            },
+            {
+              "nodeId": "kf-c2",
+              "name": "ClipB.mp4",
+              "startTicks": "1270080000000",
+              "endTicks": "2540160000000",
+              "projectItemNodeId": "pi-k2",
+              "mediaPath": "/media/ClipB.mp4",
+              "selected": true
+            },
+            {
+              "nodeId": "kf-c3",
+              "name": "ClipC.mp4",
+              "startTicks": "2540160000000",
+              "endTicks": "3810240000000",
+              "projectItemNodeId": "pi-k3",
+              "mediaPath": "/media/ClipC.mp4",
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "audioTracks": []
+    }
+  ]
+}

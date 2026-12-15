@@ -1,0 +1,103 @@
+/* spec: UI_DESIGN §6 — Text Animate tab styles */
+.tx-tool-text-animate {
+  gap: var(--tx-gap-v);
+}
+
+.tx-tool-text-animate__actions {
+  gap: var(--tx-space-2);
+}
+
+.tx-tool-text-animate__manual-actions {
+  flex-wrap: wrap;
+  gap: var(--tx-space-2);
+}
+
+.tx-reels-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--tx-radius-m);
+  border: 1px solid var(--tx-border-1);
+  background: linear-gradient(150deg, var(--tx-bg-3), var(--tx-bg-0));
+}
+
+.tx-reels-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: var(--tx-space-2);
+  padding: var(--tx-space-2);
+  max-height: 204px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tx-reels-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: var(--tx-space-2) var(--tx-space-2) var(--tx-space-3);
+  border: 1px solid var(--tx-border-1);
+  border-radius: var(--tx-radius-m);
+  background: var(--tx-bg-0);
+  font: inherit;
+  color: var(--tx-text-2);
+  cursor: pointer;
+}
+
+.tx-reels-preset canvas {
+  width: 100%;
+  max-width: 132px;
+  height: auto;
+}
+
+.tx-reels-preset span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.tx-reels-preset:hover {
+  background: var(--tx-bg-3);
+  color: var(--tx-text-1);
+}
+
+.tx-reels-preset[aria-pressed="true"] {
+  border-color: var(--tx-accent);
+  color: var(--tx-accent-hover);
+  background: var(--tx-accent-soft);
+}
+
+.tx-reels-color {
+  width: 42px;
+  height: var(--tx-control-h);
+  padding: var(--tx-space-1);
+  border: 1px solid var(--tx-border-2);
+  border-radius: var(--tx-radius-s);
+  background: var(--tx-bg-0);
+  cursor: pointer;
+}
+
+.tx-manual-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--tx-space-4);
+  border-radius: var(--tx-radius-m);
+  border: 1px solid var(--tx-border-1);
+  background: var(--tx-bg-0);
+  overflow: hidden;
+  user-select: none;
+}
+
+.tx-manual-preview__chip {
+  padding: var(--tx-space-2) var(--tx-space-4);
+  border-radius: var(--tx-radius-s);
+  background: var(--tx-bg-2);
+  color: var(--tx-text-1);
+  font-weight: 600;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}

@@ -1,0 +1,19 @@
+{
+  "lang": "sk",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 85,
+      "text": "opraviť farbu"
+    },
+    {
+      "tcSec": 130,
+      "endSec": 150,
+      "text": "stíšiť hudbu"
+    },
+    {
+      "tcSec": 185,
+      "text": "skrátiť pauzu"
+    }
+  ]
+}

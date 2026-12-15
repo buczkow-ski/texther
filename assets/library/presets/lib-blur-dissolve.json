@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "lib-blur-dissolve",
+  "name": "Blur Dissolve",
+  "mode": "transition",
+  "durationSec": 0.68,
+  "requiredEffects": [
+    "AE.ADBE Gaussian Blur 2",
+    "AE.ADBE Opacity"
+  ],
+  "channels": [
+    {
+      "channel": "effect.AE.ADBE Gaussian Blur 2.blurriness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "abs": 95
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "opacity.opacity",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "mul": 0.04
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "blur",
+  "previewKeyframes": "tx-lib-blur"
+}

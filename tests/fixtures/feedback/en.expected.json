@@ -1,0 +1,39 @@
+{
+  "lang": "en",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 15,
+      "text": "fix color grading"
+    },
+    {
+      "tcSec": 80,
+      "endSec": 95,
+      "text": "music is too loud"
+    },
+    {
+      "tcSec": 150,
+      "text": "add lower third"
+    },
+    {
+      "tcSec": 83,
+      "text": "typo in title"
+    },
+    {
+      "tcSec": 3723,
+      "text": "check audio sync"
+    },
+    {
+      "tcSec": 90,
+      "text": "trim pause"
+    },
+    {
+      "tcSec": 10.6,
+      "text": "nudge cut"
+    },
+    {
+      "tcSec": 245,
+      "text": "zoom in slightly\nand keep headroom balanced"
+    }
+  ]
+}

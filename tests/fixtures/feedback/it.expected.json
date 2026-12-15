@@ -1,0 +1,19 @@
+{
+  "lang": "it",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 80,
+      "text": "cambiare testo"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 135,
+      "text": "abbassare musica"
+    },
+    {
+      "tcSec": 190,
+      "text": "correggere colore"
+    }
+  ]
+}

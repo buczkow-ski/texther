@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "lib-flash-cut",
+  "name": "Flash Cut",
+  "mode": "transition",
+  "durationSec": 0.32,
+  "requiredEffects": [
+    "AE.ADBE Brightness & Contrast 2",
+    "AE.ADBE Tint",
+    "AE.ADBE Gaussian Blur 2"
+  ],
+  "channels": [
+    {
+      "channel": "effect.AE.ADBE Brightness & Contrast 2.brightness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.38,
+          "v": {
+            "abs": 100
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Tint.amount to tint",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.38,
+          "v": {
+            "abs": 78
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Gaussian Blur 2.blurriness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.38,
+          "v": {
+            "abs": 16
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    }
+  ],
+  "previewClass": "flash",
+  "previewKeyframes": "tx-lib-flash"
+}

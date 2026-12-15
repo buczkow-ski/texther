@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "id": "lib-glitch-pop",
+  "name": "Glitch Pop",
+  "mode": "transition",
+  "durationSec": 0.4,
+  "requiredEffects": [
+    "AE.ADBE Wave Warp",
+    "AE.ADBE Motion",
+    "AE.ADBE Brightness & Contrast 2"
+  ],
+  "channels": [
+    {
+      "channel": "effect.AE.ADBE Wave Warp.wave height",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.28,
+          "v": {
+            "abs": 7
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.4,
+          "v": {
+            "abs": 1
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.58,
+          "v": {
+            "abs": 22
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.72,
+          "v": {
+            "abs": 4
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.31,
+          "v": {
+            "rel": [
+              -0.04,
+              0
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.44,
+          "v": {
+            "rel": [
+              0.06,
+              0
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.65,
+          "v": {
+            "rel": [
+              -0.025,
+              0
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.48,
+          "v": {
+            "mul": 1.18
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Brightness & Contrast 2.brightness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.46,
+          "v": {
+            "abs": 30
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    }
+  ],
+  "previewClass": "glitch",
+  "previewKeyframes": "tx-lib-glitch"
+}

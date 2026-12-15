@@ -1,0 +1,43 @@
+/* spec: UI_DESIGN §6 — Notes tab styles */
+.tx-tool-notes {
+  gap: var(--tx-gap-v);
+}
+
+.tx-tool-notes__add-row {
+  gap: var(--tx-space-2);
+}
+
+.tx-tool-notes__add-row .tx-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-tool-notes__list {
+  gap: var(--tx-space-2);
+}
+
+.tx-tool-notes__item {
+  align-items: center;
+  gap: var(--tx-space-2);
+}
+
+.tx-tool-notes__check {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.tx-tool-notes__jump {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  padding-top: var(--tx-space-2);
+  padding-bottom: var(--tx-space-2);
+}
+
+.tx-tool-notes__item[data-done='true'] .tx-tool-notes__jump {
+  text-decoration: line-through;
+  color: var(--tx-text-muted);
+}

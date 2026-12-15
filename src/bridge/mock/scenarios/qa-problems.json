@@ -1,0 +1,84 @@
+{
+  "name": "qa-problems",
+  "projectName": "QA_Problems.prproj",
+  "projectPath": "/projects/QA_Problems.prproj",
+  "documentID": "doc-qa-001",
+  "activeSequenceId": "seq-qa-main",
+  "items": [
+    { "nodeId": "pi-shot1", "name": "Shot01.mp4", "mediaPath": "/media/Shot01.mp4", "type": "clip" },
+    { "nodeId": "pi-offline", "name": "MissingClip.mp4", "mediaPath": "/media/MissingClip.mp4", "type": "clip", "offline": true },
+    { "nodeId": "pi-nest", "name": "NestedWarp", "type": "sequence", "nestedSequenceId": "seq-qa-nest" },
+    { "nodeId": "pi-bgm-dup", "name": "Track_Upbeat.wav", "mediaPath": "/media/Track_Upbeat.wav", "type": "clip" }
+  ],
+  "sequences": [
+    {
+      "sequenceId": "seq-qa-main",
+      "name": "QA Main",
+      "timebase": "10160640000",
+      "width": 1920,
+      "height": 1080,
+      "audioSampleRate": 48000,
+      "playheadTicks": "0",
+      "videoTracks": [
+        {
+          "name": "V1",
+          "clips": [
+            { "nodeId": "qa-v1-1", "name": "Shot01.mp4", "startTicks": "0", "endTicks": "1016064000000", "projectItemNodeId": "pi-shot1", "mediaPath": "/media/Shot01.mp4" },
+            { "nodeId": "qa-v1-2", "name": "MissingClip.mp4", "startTicks": "1036385280000", "endTicks": "2032128000000", "projectItemNodeId": "pi-offline", "mediaPath": "/media/MissingClip.mp4", "offline": true },
+            { "nodeId": "qa-v1-3", "name": "NestedWarp", "startTicks": "2032128000000", "endTicks": "3048192000000", "projectItemNodeId": "pi-nest", "isSequence": true, "nestedSequenceId": "seq-qa-nest" },
+            { "nodeId": "qa-v1-4", "name": "Shot01.mp4", "startTicks": "3048192000000", "endTicks": "4064256000000", "projectItemNodeId": "pi-shot1", "mediaPath": "/media/Shot01.mp4" }
+          ]
+        },
+        {
+          "name": "V2",
+          "clips": [
+            { "nodeId": "qa-v2-1", "name": "OverlayA.mp4", "startTicks": "101606400000", "endTicks": "508032000000", "mediaPath": "/media/OverlayA.mp4" },
+            { "nodeId": "qa-v2-2", "name": "OverlayB.mp4", "startTicks": "518192640000", "endTicks": "914457600000", "mediaPath": "/media/OverlayB.mp4" }
+          ]
+        }
+      ],
+      "audioTracks": [
+        {
+          "name": "A1",
+          "clips": [
+            { "nodeId": "qa-a1-1", "name": "Track_Upbeat.wav", "startTicks": "0", "endTicks": "1524096000000", "projectItemNodeId": "pi-bgm-dup", "mediaPath": "/media/Track_Upbeat.wav" },
+            { "nodeId": "qa-a1-2", "name": "Track_Upbeat.wav", "startTicks": "2032128000000", "endTicks": "3556224000000", "projectItemNodeId": "pi-bgm-dup", "mediaPath": "/media/Track_Upbeat.wav" }
+          ]
+        }
+      ]
+    },
+    {
+      "sequenceId": "seq-qa-nest",
+      "name": "NestedWarp",
+      "timebase": "10160640000",
+      "width": 1920,
+      "height": 1080,
+      "audioSampleRate": 48000,
+      "playheadTicks": "0",
+      "videoTracks": [
+        {
+          "name": "V1",
+          "clips": [
+            {
+              "nodeId": "qa-nest-c1",
+              "name": "ShakyShot.mp4",
+              "startTicks": "0",
+              "endTicks": "1016064000000",
+              "mediaPath": "/media/ShakyShot.mp4",
+              "components": [
+                {
+                  "displayName": "Warp Stabilizer",
+                  "matchName": "AE.ADBE SubspaceStabilizer",
+                  "params": [
+                    { "displayName": "Status", "value": "Click Analyze to begin" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "audioTracks": []
+    }
+  ]
+}

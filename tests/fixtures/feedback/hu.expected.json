@@ -1,0 +1,19 @@
+{
+  "lang": "hu",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 75,
+      "text": "szín javítása"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 140,
+      "text": "halkabb zene"
+    },
+    {
+      "tcSec": 190,
+      "text": "szöveg javítása"
+    }
+  ]
+}

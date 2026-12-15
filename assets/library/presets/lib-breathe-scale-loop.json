@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "lib-breathe-scale-loop",
+  "name": "Breathe Scale Loop",
+  "mode": "loop",
+  "durationSec": 3.8,
+  "requiredEffects": [
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "mul": 1.055
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "zoom-in",
+  "previewKeyframes": "tx-lib-zoom-in"
+}

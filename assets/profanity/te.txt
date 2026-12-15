@@ -1,0 +1,8 @@
+# Texther profanity list — te (Telugu)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+లంజ
+దెంగు
+పూకు
+బేవకూఫ్

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "lib-smooth-fade-out",
+  "name": "Smooth Fade Out",
+  "mode": "out",
+  "durationSec": 0.65,
+  "requiredEffects": [
+    "AE.ADBE Opacity",
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "opacity.opacity",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 0
+          },
+          "ease": "cubic-in-out"
+        }
+      ]
+    },
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              -0.035
+            ]
+          },
+          "ease": "cubic-in"
+        }
+      ]
+    }
+  ],
+  "previewClass": "fade",
+  "previewKeyframes": "tx-lib-fade"
+}

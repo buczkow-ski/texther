@@ -1,0 +1,19 @@
+{
+  "lang": "pt",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 50,
+      "text": "ajustar áudio"
+    },
+    {
+      "tcSec": 90,
+      "endSec": 105,
+      "text": "cortar silêncio"
+    },
+    {
+      "tcSec": 125,
+      "text": "corrigir legenda"
+    }
+  ]
+}

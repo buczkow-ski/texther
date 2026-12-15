@@ -1,0 +1,194 @@
+# spec: BUILD_AND_INSTALL §7 & SIMPLE_INSTALLER_PLAN §4 — Tagged Release Packaging (Native Helper + CEP + Win Inno + macOS Universal DMG/PKG + SHA256SUMS + GitHub Release)
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v0.1.0-beta.1)'
+        required: true
+        default: 'v0.1.0-beta.1'
+
+permissions:
+  contents: read
+
+jobs:
+  installer-win:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Setup MSVC x64 developer environment
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        with:
+          arch: x64
+      - name: Install Vulkan SDK (glslc + loader + headers)
+        uses: humbletim/install-vulkan-sdk@30ba978f977e81b72d091fc8888feb1fb26f9aff # v1.2
+        with:
+          version: '1.3.296.0'
+          cache: true
+      - name: Verify model manifest hashes & third-party licenses
+        shell: pwsh
+        run: |
+          python -c "import json,sys; m=json.load(open('models/manifest.json')); sys.exit(0 if all(len(x.get('sha256',''))==64 for x in m['models']) else 1)"
+          node scripts/gen-third-party.mjs --check
+      - name: Build, test & install native TextherHelper (Windows x64 MSVC + Vulkan)
+        working-directory: native
+        shell: pwsh
+        run: |
+          cmake --preset ci-win-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset ci-win-msvc --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --preset ci-win-msvc --no-tests=error --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --install build/ci-win-msvc --config Release --component runtime --prefix ../dist/native
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify all Windows runtime binaries staged
+        shell: pwsh
+        run: |
+          $dir = "dist/native/bin/win-x64"
+          foreach ($f in @("TextherHelper.exe", "whisper.dll", "ggml.dll", "ggml-base.dll", "ggml-vulkan.dll")) {
+            if (-not (Test-Path "$dir/$f")) { throw "Missing required runtime binary: $dir/$f" }
+          }
+          $cpuDlls = Get-ChildItem "$dir/ggml-cpu-*.dll" -ErrorAction SilentlyContinue
+          if ($cpuDlls.Count -lt 1) { throw "Missing ggml-cpu-*.dll runtime backend(s) in $dir" }
+          Get-ChildItem $dir | Select-Object Name, Length
+      - name: Build CEP bundle & Inno Setup installer
+        shell: pwsh
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run package:cep
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+          iscc "/DMyAppVersion=$version" installer\win\Texther.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $files = @()
+          $files += Get-ChildItem dist\installers\*.exe -ErrorAction SilentlyContinue
+          $files += Get-ChildItem dist\*.zip -ErrorAction SilentlyContinue
+          $files += Get-ChildItem dist\release\*.zxp -ErrorAction SilentlyContinue
+          $files | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path -Leaf $_.Path)" } | Out-File -Encoding ascii dist\installers\SHA256SUMS-win.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: texther-win-installer
+          path: |
+            dist/installers/*
+            dist/com.texther.premiere-*.zip
+            dist/release/*.zxp
+
+  installer-mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify model manifest hashes & third-party licenses
+        run: |
+          python3 -c "import json,sys; m=json.load(open('models/manifest.json')); sys.exit(0 if all(len(x.get('sha256',''))==64 for x in m['models']) else 1)"
+          node scripts/gen-third-party.mjs --check
+      - name: Build & test native TextherHelper (macOS arm64 + x86_64 Metal)
+        working-directory: native
+        run: |
+          cmake --preset ci-mac-arm64
+          cmake --build --preset ci-mac-arm64 --parallel
+          ctest --preset ci-mac-arm64 --no-tests=error --output-on-failure
+          cmake --preset ci-mac-x64
+          cmake --build --preset ci-mac-x64 --parallel
+      - name: Assemble macOS Universal runtime bundle
+        run: bash scripts/mac-universal.sh native/build/ci-mac-arm64 native/build/ci-mac-x64 dist/native
+      - name: Build CEP bundle & macOS DMG/PKG installer
+        run: |
+          npm ci
+          npm run build
+          npm run package:cep
+          bash installer/mac/build-pkg.sh
+          (cd dist/installers && shasum -a 256 *.dmg *.pkg > SHA256SUMS-mac.txt)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: texther-mac-installer
+          path: dist/installers/*
+
+  publish-release:
+    needs: [installer-win, installer-mac]
+    if: always() && (needs.installer-win.result == 'success' || needs.installer-mac.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Download Windows artifacts
+        if: needs.installer-win.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: texther-win-installer
+          path: release-stage
+      - name: Download macOS artifacts
+        if: needs.installer-mac.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: texther-mac-installer
+          path: release-stage
+      - name: Combine SHA256SUMS and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${INPUT_TAG}" ]; then
+            TAG="${INPUT_TAG}"
+          fi
+          mkdir -p release-assets
+          find release-stage -type f \( -name '*.exe' -o -name '*.dmg' -o -name '*.pkg' -o -name '*.zip' -o -name '*.zxp' \) -exec cp {} release-assets/ \;
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -la release-assets
+
+          PRERELEASE_FLAG=""
+          if [[ "$TAG" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          sed 's/^          //' > release-notes.md <<'NOTES'
+          ## Texther for Adobe Premiere Pro 25+
+
+          Darmowa, otwartoźródłowa (MIT), w 100% działająca offline wtyczka do Adobe Premiere Pro 25–27: lokalna transkrypcja Whisper AI, 24 style napisów do Reels/TikTok/YouTube, biblioteka 66 efektów/przejść/nakładek, 23 proceduralne SFX 48 kHz, Cut Silence, Auto Censor (46 języków), Motion Tracker, SearchBar i lokalny most MCP.
+
+          ### Instalacja (wersja beta dla testerów)
+          1. **Zamknij Adobe Premiere Pro**.
+          2. **Windows**: uruchom `Texther-Setup-*-win-x64.exe` (bez uprawnień administratora; w becie zostaw zaznaczoną opcję `PlayerDebugMode=1`). Jeśli pojawi się komunikat Windows SmartScreen o niezweryfikowanym wydawcy, zweryfikuj sumę SHA-256 z `SHA256SUMS.txt` i kliknij **Więcej informacji → Uruchom mimo to**.
+          3. **macOS (Apple Silicon + Intel)**: otwórz `Texther-*-macos-universal.dmg` i uruchom `Texther-*-macos-universal.pkg` (instaluje do `~/Library/...` bez `sudo`). Przy komunikacie Gatekeeper kliknij plik prawym przyciskiem → **Otwórz**.
+          4. Otwórz Premiere Pro i przejdź do **`Window → Extensions → Texther`**.
+          5. **Pierwsze uruchomienie**: pojawi się okienko z prośbą o przejście do **Ustawienia → Modele** i pobranie wszystkich **3 lokalnych modeli AI** (`Fast large-v3-turbo`, `Precise large-v3`, `Silero VAD v5.1.2`). Po jednorazowym pobraniu wszystko działa w 100% offline.
+
+          ---
+
+          ### Installation (Beta for Testers)
+          1. **Quit Adobe Premiere Pro**.
+          2. **Windows**: run `Texther-Setup-*-win-x64.exe` (per-user, no admin required; keep `PlayerDebugMode=1` checked for beta). Verify SHA-256 against `SHA256SUMS.txt` if SmartScreen warns about an unverified publisher.
+          3. **macOS (Universal)**: open `Texther-*-macos-universal.dmg` and run `Texther-*-macos-universal.pkg` (right-click → Open if Gatekeeper warns).
+          4. Launch Premiere Pro and open **`Window → Extensions → Texther`**.
+          5. On first launch, follow the prompt to **Settings → Models** and install all **3 offline AI models**.
+          NOTES
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" release-assets/* \
+              --title "Texther ${TAG}" \
+              --notes-file release-notes.md \
+              $PRERELEASE_FLAG
+          fi

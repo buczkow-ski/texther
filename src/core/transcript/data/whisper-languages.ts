@@ -1,0 +1,122 @@
+// spec: FEATURES §2.2, LOCALIZATION §1, §3.1
+export interface WhisperLanguage {
+  code: string;
+  name: string;
+  nativeName: string;
+}
+
+/** Exact 99 languages supported by whisper.cpp (OpenAI Whisper language table). */
+export const WHISPER_LANGUAGES: readonly WhisperLanguage[] = [
+  { code: 'en', name: 'English', nativeName: 'English' },
+  { code: 'zh', name: 'Chinese', nativeName: '中文' },
+  { code: 'de', name: 'German', nativeName: 'Deutsch' },
+  { code: 'es', name: 'Spanish', nativeName: 'Español' },
+  { code: 'ru', name: 'Russian', nativeName: 'Русский' },
+  { code: 'ko', name: 'Korean', nativeName: '한국어' },
+  { code: 'fr', name: 'French', nativeName: 'Français' },
+  { code: 'ja', name: 'Japanese', nativeName: '日本語' },
+  { code: 'pt', name: 'Portuguese', nativeName: 'Português' },
+  { code: 'tr', name: 'Turkish', nativeName: 'Türkçe' },
+  { code: 'pl', name: 'Polish', nativeName: 'Polski' },
+  { code: 'ca', name: 'Catalan', nativeName: 'Català' },
+  { code: 'nl', name: 'Dutch', nativeName: 'Nederlands' },
+  { code: 'ar', name: 'Arabic', nativeName: 'العربية' },
+  { code: 'sv', name: 'Swedish', nativeName: 'Svenska' },
+  { code: 'it', name: 'Italian', nativeName: 'Italiano' },
+  { code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia' },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
+  { code: 'fi', name: 'Finnish', nativeName: 'Suomi' },
+  { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt' },
+  { code: 'he', name: 'Hebrew', nativeName: 'עברית' },
+  { code: 'uk', name: 'Ukrainian', nativeName: 'Українська' },
+  { code: 'el', name: 'Greek', nativeName: 'Ελληνικά' },
+  { code: 'ms', name: 'Malay', nativeName: 'Bahasa Melayu' },
+  { code: 'cs', name: 'Czech', nativeName: 'Čeština' },
+  { code: 'ro', name: 'Romanian', nativeName: 'Română' },
+  { code: 'da', name: 'Danish', nativeName: 'Dansk' },
+  { code: 'hu', name: 'Hungarian', nativeName: 'Magyar' },
+  { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்' },
+  { code: 'no', name: 'Norwegian', nativeName: 'Norsk' },
+  { code: 'th', name: 'Thai', nativeName: 'ไทย' },
+  { code: 'ur', name: 'Urdu', nativeName: 'اردو' },
+  { code: 'hr', name: 'Croatian', nativeName: 'Hrvatski' },
+  { code: 'bg', name: 'Bulgarian', nativeName: 'Български' },
+  { code: 'lt', name: 'Lithuanian', nativeName: 'Lietuvių' },
+  { code: 'la', name: 'Latin', nativeName: 'Latina' },
+  { code: 'mi', name: 'Maori', nativeName: 'Te Reo Māori' },
+  { code: 'ml', name: 'Malayalam', nativeName: 'മലയാളം' },
+  { code: 'cy', name: 'Welsh', nativeName: 'Cymraeg' },
+  { code: 'sk', name: 'Slovak', nativeName: 'Slovenčina' },
+  { code: 'te', name: 'Telugu', nativeName: 'తెలుగు' },
+  { code: 'fa', name: 'Persian', nativeName: 'فارسی' },
+  { code: 'lv', name: 'Latvian', nativeName: 'Latviešu' },
+  { code: 'bn', name: 'Bengali', nativeName: 'বাংলা' },
+  { code: 'sr', name: 'Serbian', nativeName: 'Српски' },
+  { code: 'az', name: 'Azerbaijani', nativeName: 'Azərbaycan' },
+  { code: 'sl', name: 'Slovenian', nativeName: 'Slovenščina' },
+  { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ' },
+  { code: 'et', name: 'Estonian', nativeName: 'Eesti' },
+  { code: 'mk', name: 'Macedonian', nativeName: 'Македонски' },
+  { code: 'br', name: 'Breton', nativeName: 'Brezhoneg' },
+  { code: 'eu', name: 'Basque', nativeName: 'Euskara' },
+  { code: 'is', name: 'Icelandic', nativeName: 'Íslenska' },
+  { code: 'hy', name: 'Armenian', nativeName: 'Հայերեն' },
+  { code: 'ne', name: 'Nepali', nativeName: 'नेपाली' },
+  { code: 'mn', name: 'Mongolian', nativeName: 'Монгол' },
+  { code: 'bs', name: 'Bosnian', nativeName: 'Bosanski' },
+  { code: 'kk', name: 'Kazakh', nativeName: 'Қазақша' },
+  { code: 'sq', name: 'Albanian', nativeName: 'Shqip' },
+  { code: 'sw', name: 'Swahili', nativeName: 'Kiswahili' },
+  { code: 'gl', name: 'Galician', nativeName: 'Galego' },
+  { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
+  { code: 'pa', name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ' },
+  { code: 'si', name: 'Sinhala', nativeName: 'සිංහල' },
+  { code: 'km', name: 'Khmer', nativeName: 'ភាសាខ្មែរ' },
+  { code: 'sn', name: 'Shona', nativeName: 'ChiShona' },
+  { code: 'yo', name: 'Yoruba', nativeName: 'Yorùbá' },
+  { code: 'so', name: 'Somali', nativeName: 'Soomaali' },
+  { code: 'af', name: 'Afrikaans', nativeName: 'Afrikaans' },
+  { code: 'oc', name: 'Occitan', nativeName: 'Occitan' },
+  { code: 'ka', name: 'Georgian', nativeName: 'ქართული' },
+  { code: 'be', name: 'Belarusian', nativeName: 'Беларуская' },
+  { code: 'tg', name: 'Tajik', nativeName: 'Тоҷикӣ' },
+  { code: 'sd', name: 'Sindhi', nativeName: 'سنڌي' },
+  { code: 'gu', name: 'Gujarati', nativeName: 'ગુજરાતી' },
+  { code: 'am', name: 'Amharic', nativeName: 'አማርኛ' },
+  { code: 'yi', name: 'Yiddish', nativeName: 'ייִדיש' },
+  { code: 'lo', name: 'Lao', nativeName: 'ລາວ' },
+  { code: 'uz', name: 'Uzbek', nativeName: 'Oʻzbekcha' },
+  { code: 'fo', name: 'Faroese', nativeName: 'Føroyskt' },
+  { code: 'ht', name: 'Haitian Creole', nativeName: 'Kreyòl Ayisyen' },
+  { code: 'ps', name: 'Pashto', nativeName: 'پښتو' },
+  { code: 'tk', name: 'Turkmen', nativeName: 'Türkmençe' },
+  { code: 'nn', name: 'Nynorsk', nativeName: 'Nynorsk' },
+  { code: 'mt', name: 'Maltese', nativeName: 'Malti' },
+  { code: 'sa', name: 'Sanskrit', nativeName: 'संस्कृतम्' },
+  { code: 'lb', name: 'Luxembourgish', nativeName: 'Lëtzebuergesch' },
+  { code: 'my', name: 'Myanmar', nativeName: 'မြန်မာဘာသာ' },
+  { code: 'bo', name: 'Tibetan', nativeName: 'བོད་ཡིག' },
+  { code: 'tl', name: 'Tagalog', nativeName: 'Tagalog' },
+  { code: 'mg', name: 'Malagasy', nativeName: 'Malagasy' },
+  { code: 'as', name: 'Assamese', nativeName: 'অসমীয়া' },
+  { code: 'tt', name: 'Tatar', nativeName: 'Татарча' },
+  { code: 'haw', name: 'Hawaiian', nativeName: 'ʻŌlelo Hawaiʻi' },
+  { code: 'ln', name: 'Lingala', nativeName: 'Lingála' },
+  { code: 'ha', name: 'Hausa', nativeName: 'Hausa' },
+  { code: 'ba', name: 'Bashkir', nativeName: 'Башҡортса' },
+  { code: 'jw', name: 'Javanese', nativeName: 'Basa Jawa' },
+  { code: 'su', name: 'Sundanese', nativeName: 'Basa Sunda' },
+] as const;
+
+const BY_CODE = new Map<string, WhisperLanguage>(WHISPER_LANGUAGES.map((l) => [l.code, l]));
+
+export function findWhisperLanguage(code: string): WhisperLanguage | undefined {
+  const base = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+  return BY_CODE.get(base);
+}
+
+export function getWhisperLanguageLabel(code: string): string {
+  const lang = findWhisperLanguage(code);
+  if (!lang) return code;
+  return `${lang.code} — ${lang.nativeName}`;
+}

@@ -1,0 +1,10 @@
+# Texther profanity list — hr (Croatian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+kurac*
+pičk*
+jebi*
+sranje
+govno
+kurv*

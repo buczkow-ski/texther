@@ -1,0 +1,4 @@
+/* spec: UI_DESIGN §6 — Cut Silence tab styles */
+.tx-tool-cut-silence {
+  gap: var(--tx-space-5);
+}

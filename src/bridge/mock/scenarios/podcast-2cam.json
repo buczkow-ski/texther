@@ -1,0 +1,65 @@
+{
+  "name": "podcast-2cam",
+  "projectName": "Podcast_Ep42.prproj",
+  "projectPath": "/projects/Podcast_Ep42.prproj",
+  "documentID": "doc-podcast-042",
+  "activeSequenceId": "seq-podcast-main",
+  "items": [
+    { "nodeId": "pi-cam-a", "name": "CamA_Host.mp4", "mediaPath": "/media/CamA_Host.mp4", "type": "clip" },
+    { "nodeId": "pi-cam-b", "name": "CamB_Guest.mp4", "mediaPath": "/media/CamB_Guest.mp4", "type": "clip" },
+    { "nodeId": "pi-mic-1", "name": "Host_Mic.wav", "mediaPath": "/media/Host_Mic.wav", "type": "clip" },
+    { "nodeId": "pi-mic-2", "name": "Guest_Mic.wav", "mediaPath": "/media/Guest_Mic.wav", "type": "clip" },
+    { "nodeId": "pi-bgm", "name": "Podcast_Intro_BGM.wav", "mediaPath": "/media/Podcast_Intro_BGM.wav", "type": "clip" }
+  ],
+  "sequences": [
+    {
+      "sequenceId": "seq-podcast-main",
+      "name": "Main Podcast Edit",
+      "timebase": "10160640000",
+      "width": 1920,
+      "height": 1080,
+      "audioSampleRate": 48000,
+      "playheadTicks": "254016000000",
+      "inTicks": "0",
+      "outTicks": "5080320000000",
+      "videoTracks": [
+        {
+          "name": "V1",
+          "clips": [
+            { "nodeId": "v1-c1", "name": "CamA_Host.mp4", "startTicks": "0", "endTicks": "2032128000000", "projectItemNodeId": "pi-cam-a", "mediaPath": "/media/CamA_Host.mp4", "selected": true },
+            { "nodeId": "v1-c2", "name": "CamB_Guest.mp4", "startTicks": "2032128000000", "endTicks": "4572288000000", "projectItemNodeId": "pi-cam-b", "mediaPath": "/media/CamB_Guest.mp4" },
+            { "nodeId": "v1-c3", "name": "CamA_Host.mp4", "startTicks": "4572288000000", "endTicks": "5080320000000", "projectItemNodeId": "pi-cam-a", "mediaPath": "/media/CamA_Host.mp4" }
+          ]
+        },
+        {
+          "name": "V2",
+          "clips": []
+        }
+      ],
+      "audioTracks": [
+        {
+          "name": "A1",
+          "clips": [
+            { "nodeId": "a1-c1", "name": "Host_Mic.wav", "startTicks": "0", "endTicks": "5080320000000", "projectItemNodeId": "pi-mic-1", "mediaPath": "/media/Host_Mic.wav" }
+          ]
+        },
+        {
+          "name": "A2",
+          "clips": [
+            { "nodeId": "a2-c1", "name": "Guest_Mic.wav", "startTicks": "0", "endTicks": "5080320000000", "projectItemNodeId": "pi-mic-2", "mediaPath": "/media/Guest_Mic.wav" }
+          ]
+        },
+        {
+          "name": "A3",
+          "muted": true,
+          "clips": [
+            { "nodeId": "a3-c1", "name": "Podcast_Intro_BGM.wav", "startTicks": "0", "endTicks": "1524096000000", "projectItemNodeId": "pi-bgm", "mediaPath": "/media/Podcast_Intro_BGM.wav" }
+          ]
+        }
+      ],
+      "markers": [
+        { "guid": "mk-1", "startTicks": "508032000000", "endTicks": "508032000000", "name": "Intro hook", "comments": "Tighten pacing here", "colorIndex": 1 }
+      ]
+    }
+  ]
+}

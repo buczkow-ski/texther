@@ -1,0 +1,63 @@
+{
+  "name": "texther",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, open-source, offline, telemetry-free all-in-one productivity plug-in for Adobe Premiere Pro 2025+ (Windows & macOS)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "vite --open /demo/",
+    "build": "npm run build:jsx && npm run build:panel && npm run mcp:manifest && node scripts/assemble-cep.mjs",
+    "build:panel": "node scripts/assemble-cep.mjs --clean-assets && vite build",
+    "build:jsx": "node scripts/build-jsx.mjs",
+    "build:demo": "vite build --mode demo",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . && node scripts/check-es3.mjs && node scripts/check-css-tokens.mjs && node scripts/check-boundaries.mjs && node scripts/check-i18n.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:protocol": "vitest run tests/protocol",
+    "check:native": "python scripts/check-native.py",
+    "native:local": "python scripts/native-local.py",
+    "models": "python scripts/models.py",
+    "profanity:fetch": "python scripts/fetch-profanity-lists.py",
+    "dev:link": "node scripts/dev-link-cep.mjs",
+    "dev:unlink": "node scripts/dev-link-cep.mjs --remove",
+    "debug:enable": "node scripts/player-debug-mode.mjs on",
+    "package:cep": "node scripts/package-cep.mjs",
+    "third-party": "node scripts/gen-third-party.mjs",
+    "version:sync": "node scripts/sync-version.mjs",
+    "mcp:manifest": "node scripts/gen-mcp-manifest.mjs",
+    "mcp:dev": "node scripts/texther-mcp-dev.mjs",
+    "i18n:check": "node scripts/check-i18n.mjs",
+    "assets:library": "node scripts/gen-library-pack.mjs",
+    "assets:sfx": "node scripts/gen-sfx-pack.mjs"
+  },
+  "dependencies": {
+    "@tanstack/virtual-core": "^3.14.0",
+    "jszip": "^3.10.1",
+    "pako": "^2.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^22.13.0",
+    "@types/pako": "^2.0.3",
+    "@vitest/coverage-v8": "^3.0.5",
+    "acorn": "^8.14.0",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.20.0",
+    "globals": "^15.15.0",
+    "happy-dom": "^17.1.0",
+    "prettier": "^3.5.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

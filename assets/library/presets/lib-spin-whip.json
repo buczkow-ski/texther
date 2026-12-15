@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "id": "lib-spin-whip",
+  "name": "Spin Whip",
+  "mode": "transition",
+  "durationSec": 0.62,
+  "requiredEffects": [
+    "AE.ADBE Motion",
+    "AE.ADBE Gaussian Blur 2"
+  ],
+  "channels": [
+    {
+      "channel": "motion.rotation",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": 0
+          },
+          "ease": "easeInOutQuint"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": 360
+          },
+          "ease": "easeInOutQuint"
+        }
+      ]
+    },
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.48,
+          "v": {
+            "mul": 2.12
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Gaussian Blur 2.blurriness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.46,
+          "v": {
+            "abs": 54
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    }
+  ],
+  "previewClass": "spin",
+  "previewKeyframes": "tx-lib-spin"
+}

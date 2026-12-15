@@ -1,0 +1,9 @@
+# Texther profanity list — fi (Finnish)
+# Source: LDNOOBW (https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/25e6799b44a0921f95382e60072009b408135361/fi, commit 25e6799b44a0921f95382e60072009b408135361) + Texther starter curation
+# License: CC-BY-4.0 (LDNOOBW) / MIT (Texther additions)
+
+vittu*
+perkele*
+saatana*
+paska*
+helvetti

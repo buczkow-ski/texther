@@ -1,0 +1,19 @@
+{
+  "lang": "no",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 75,
+      "text": "juster farge"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 140,
+      "text": "senk musikken"
+    },
+    {
+      "tcSec": 190,
+      "text": "klipp pause"
+    }
+  ]
+}

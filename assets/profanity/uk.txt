@@ -1,0 +1,11 @@
+# Texther profanity list — uk (Ukrainian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+бляд*
+блять
+сук*
+хуй*
+пізд*
+єба*
+гівно

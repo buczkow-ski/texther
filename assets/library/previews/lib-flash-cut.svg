@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <defs>
+    <linearGradient id="ink" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#ffb42c"/><stop offset="1" stop-color="#ff694d"/></linearGradient>
+    <radialGradient id="fog" cx="45%" cy="48%" r="62%"><stop stop-color="#ff694d" stop-opacity=".42"/><stop offset="1" stop-color="#ff694d" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.25" fill="#ffb42c" opacity=".28"/></pattern>
+    <g id="mark" stroke="url(#ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"><path fill="url(#ink)" d="M14 -66L-48 12H-5L-19 66 47 -14H3Z"/></g>
+  </defs>
+  <rect width="480" height="270" fill="#12151d"/><rect width="480" height="270" fill="url(#fog)"/><rect width="480" height="270" fill="url(#grid)"/>
+  <g transform="translate(240 135) rotate(0)">
+    <g stroke="#ffb42c" opacity=".26" fill="none" transform="rotate(85)"><circle r="113" stroke-dasharray="2 7"/><circle r="103" stroke-width="3" stroke-dasharray="75 249"/></g>
+    <use href="#mark" transform="translate(-42 24)" opacity="0.07666666666666667"/><use href="#mark" transform="translate(-28 16)" opacity="0.115"/><use href="#mark" transform="translate(-14 8)" opacity="0.23"/><use href="#mark"/>
+  </g></svg>

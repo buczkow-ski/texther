@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pl" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta name="description" content="Darmowa wtyczka do Adobe Premiere Pro 25+. Twórz napisy, wycinaj ciszę i dodawaj efekty offline. Otwarty kod MIT, zero telemetrii.">
+  <meta property="og:title" content="Texther — Napisy w rytmie montażu">
+  <meta property="og:description" content="Transkrypcja i narzędzia montażowe offline do Adobe Premiere Pro 25+.">
+  <meta property="og:type" content="website">
+  <title>Texther — Napisy i montaż w Adobe Premiere Pro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d97706'/%3E%3Cpath d='M8 9h16M16 9v15' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-en="Skip to content">Przejdź do treści</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.28-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.06 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.11 0 4.46-2.71 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-11v6"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></symbol>
+      <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#d97706"/><path d="M18 18h28M32 18v32" stroke="white" stroke-width="7"/></symbol>
+      <symbol id="scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#714552"/><stop offset=".25" stop-color="#eb7850"/><stop offset=".54" stop-color="#ffbf5b"/><stop offset="1" stop-color="#874245"/>
+          </linearGradient>
+          <radialGradient id="light"><stop stop-color="#fffad4"/><stop offset=".26" stop-color="#ffe17b" stop-opacity=".95"/><stop offset="1" stop-color="#ff8f35" stop-opacity="0"/></radialGradient>
+          <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#884145"/><stop offset="1" stop-color="#ffad5c"/></linearGradient>
+          <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#462633"/><stop offset="1" stop-color="#ac5344"/></linearGradient>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+        </defs>
+        <rect width="800" height="300" fill="url(#sky)"/>
+        <ellipse cx="517" cy="104" rx="258" ry="206" fill="url(#light)"/>
+        <circle cx="517" cy="104" r="44" fill="#fff9cd"/>
+        <g fill="#ffd88b" opacity=".42">
+          <path d="m0 29 144 15 18-2 46 8 83 7-93-3-50-6-148-6zm604 50 131-25 65 1v5l-92 7zm-235 4 120 2-48 2zm55 35 123 1 49 4z"/>
+          <path d="m213 79 78-3 64 7-87-4zm378-51 64-11 38 1 88-13-67 15zm-49 74 68-7 79 1z"/>
+        </g>
+        <g id="ridges"></g>
+        <path fill="#291c2b" d="M0 204 128 224 269 271 333 300H0zm800-56-116 56-103 40-180 56h399z"/>
+        <g id="forest"></g>
+        <path fill="#11121e" d="M0 172 64 199 110 214 121 213 157 226 185 223 218 224 247 232 243 239 223 245 215 261 238 270 242 281 303 300H0zm800 36-79 32-37 18-48 5-106 37h270z"/>
+        <g fill="#11121e" transform="translate(168 226)">
+          <circle cy="-34" r="4"/><path d="M-5-29q5-4 10 0l4 15-3 1-3-8 1 10 3 12h-4l-4-12-3 12h-4l3-17-1-8-3 10-2-2z"/>
+          <rect x="-10" y="-29" width="7" height="14" rx="3"/>
+        </g>
+        <path stroke="#432933" fill="none" stroke-width="1.8" d="M267 64q6-1 10 4 2-6 10-8m12 14q4 0 7 3 2-4 6-5m-61 8q5 0 7 3 1-4 5-5"/>
+        <rect width="800" height="300" filter="url(#grain)" opacity=".115"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Texther</a>
+    <nav>
+      <a href="#features" data-en="Features">Funkcje</a>
+      <a href="#install" data-en="Installation">Instalacja</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="utilities">
+      <a href="https://github.com/buczkow-ski/texther" class="repo" aria-label="GitHub">
+        <svg class="icon"><use href="#github"/></svg><span>GitHub</span><svg class="icon"><use href="#arrow"/></svg>
+      </a>
+      <div class="languages" role="group" aria-label="Język" data-label="Language">
+        <button lang="pl" aria-pressed="true" aria-label="Polski">PL</button>
+        <button lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline" data-enter>
+      <div class="intro">
+        <div class="eyebrow"><svg class="icon"><use href="#wave"/></svg>Adobe Premiere Pro 25+</div>
+        <h1 id="headline"><span data-en="Captions in sync">Napisy w rytmie</span> <em data-en="with every cut.">montażu.</em></h1>
+        <p data-en="Texther brings transcription, editing and effects into one free, open-source Premiere Pro plug-in.">Texther łączy transkrypcję, montaż i efekty w jednej darmowej wtyczce do Premiere Pro z otwartym kodem.</p>
+        <div class="downloads" id="download">
+          <a class="button primary" href="https://github.com/buczkow-ski/texther/releases" data-platform="Windows">
+            <svg viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M1 1h9v9H1zm11 0h9v9h-9zM1 12h9v9H1zm11 0h9v9h-9z"/></svg>
+            <span data-en="Get for Windows">Pobierz na Windows</span>
+          </a>
+          <a class="button" href="https://github.com/buczkow-ski/texther/releases" data-platform="macOS">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 1c.2 1.4-.5 2.9-1.3 3.8-.9 1-2.3 1.8-3.7 1.7-.2-1.4.5-2.8 1.3-3.7.9-1 2.4-1.7 3.7-1.8ZM21 17.4c-.5 1.3-1 2-1.7 3.1-1 1.4-2 2.6-3.6 2.5-1.3 0-1.8-.8-3.5-.8-1.6 0-2.2.8-3.6.8-1.5 0-2.6-1.4-3.5-2.7C2.5 16.4 2 11.7 3.9 8.8A5.6 5.6 0 0 1 8.6 6c1.4 0 2.7 1 3.6 1 .8 0 2.6-1.2 4.3-1.1 1.7.1 3.3.8 4.4 2.3-3.9 2.3-3.1 7.7.1 9.2Z"/></svg>
+            <span data-en="Get for macOS">Pobierz na macOS</span>
+          </a>
+        </div>
+        <div class="facts"><span>100% offline</span><span data-en="Zero telemetry">Bez telemetrii</span><span data-en="MIT license">Licencja MIT</span></div>
+      </div>
+
+      <div class="app-frame" data-visual data-enter role="group" aria-label="Interaktywny podgląd napisów" data-label="Interactive caption preview">
+        <div class="studio">
+          <div class="panel">
+            <div class="panel-title"><svg aria-hidden="true"><use href="#logo"/></svg><span>Texther</span><span class="online">Offline</span></div>
+            <div class="settings">
+              <strong><svg class="icon"><use href="#wave"/></svg>Reels Captions</strong>
+              <div class="field"><span data-en="Caption style">Styl napisów</span><small>3 / 24</small></div>
+              <div class="presets">
+                <button aria-pressed="true" data-style="pop"><b>Aa</b>Bold Pop</button>
+                <button aria-pressed="false" data-style="clean"><b>Aa</b>Clean White</button>
+                <button aria-pressed="false" data-style="box"><b>Aa</b>Boxed Amber</button>
+              </div>
+              <div class="field"><span data-en="Highlight color">Kolor wyróżnienia</span></div>
+              <div class="colors">
+                <button style="--swatch:#ffae22" aria-label="Bursztynowy" data-label="Amber" aria-pressed="true"></button>
+                <button style="--swatch:#f6fafc" aria-label="Biały" data-label="White" aria-pressed="false"></button>
+                <button style="--swatch:#78ebb1" aria-label="Miętowy" data-label="Mint" aria-pressed="false"></button>
+                <button style="--swatch:#67c7ff" aria-label="Błękitny" data-label="Blue" aria-pressed="false"></button>
+                <button style="--swatch:#ff8190" aria-label="Różowy" data-label="Pink" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
+          <div class="program">
+            <div class="monitor">
+              <svg aria-hidden="true" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"><use href="#scene" width="800" height="300"/></svg>
+              <div class="caption" data-style="pop"><span>Złap</span> <span class="active">ten</span> <span>moment</span></div>
+            </div>
+            <div class="transport">
+              <span class="clock">00:00:03:00</span>
+              <button id="playback" aria-label="Odtwórz"><svg class="icon"><use href="#play"/></svg></button>
+              <span>00:00:09:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="track-names" aria-hidden="true"><span>C1</span><span>V1</span><span>A1</span></div>
+          <div class="tracks">
+            <div class="ruler" aria-hidden="true"><span>00:00</span><span>00:03</span><span>00:06</span></div>
+            <div class="segments" aria-hidden="true"></div>
+            <div class="video" aria-hidden="true"></div>
+            <svg class="audio" aria-hidden="true" viewBox="0 0 900 28" preserveAspectRatio="none"><path id="soundwave"/></svg>
+            <div class="needle"></div>
+            <input id="scrub" type="range" min="0" max="225" value="75" aria-label="Pozycja na osi czasu" data-label="Timeline position">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="features">
+      <h2 data-en="Tools in the Texther panel">Narzędzia w panelu Texther</h2>
+      <div class="cards">
+        <article>
+          <div class="sample" aria-hidden="true"><span>Aa</span><span>Aa</span><span>Aa</span></div>
+          <h3 data-en="Whisper AI and 24 caption styles">Whisper AI i 24 style napisów</h3>
+          <p data-en="Transcribe offline, highlight each word and adjust the style live for Reels, TikTok and YouTube. Polish letters are built in, including ąćęłńóśźż.">Zamień mowę w napisy offline, podświetlaj słowo po słowie i zmieniaj styl na żywo. Do Reels, TikToka i YouTube, z pełną obsługą polskich znaków ąćęłńóśźż.</p>
+        </article>
+        <article>
+          <div class="sample sound" aria-hidden="true"><svg viewBox="0 0 900 28" preserveAspectRatio="none"><use href="#soundwave"/></svg></div>
+          <h3 data-en="66 library assets and 23 sounds">66 elementów i 23 efekty dźwiękowe</h3>
+          <p data-en="Browse transitions, effects and transparent PNG overlays in the Creator Library. Zoom Auto-SFX matches your zoom with a procedurally generated 48 kHz sound.">W Creator Library znajdziesz przejścia, efekty i przezroczyste nakładki PNG. Zoom Auto-SFX dopasuje do zbliżenia dźwięk generowany proceduralnie w 48 kHz.</p>
+        </article>
+        <article class="tools">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 12M8 16 20 4"/></svg>
+          <h3 data-en="Editing shortcuts">Montaż i animacja</h3>
+          <p data-en="Cut Silence removes pauses. Auto Censor flags words in 46 languages. Use Smart Image Paste and Motion Tracker to add an image and follow a moving subject.">Cut Silence usuwa pauzy, a Auto Censor wykrywa słowa w 46 językach. Wklej grafikę przez Smart Image Paste i przypnij ją do obiektu w Motion Tracker.</p>
+          <details>
+            <summary data-en="More tools">Pozostałe narzędzia</summary>
+            <p data-en="Adjust motion with Ease, Speed Ramp and Anchor Animator. Check edits in Project Scanner, log hours in Time Tracker, sync notes with Notes Sync and run macros from SearchBar.">Dopracuj ruch w Ease, Speed Ramp i Anchor Animator. Sprawdź projekt w Project Scanner, zlicz czas w Time Tracker, zsynchronizuj notatki w Notes Sync i uruchamiaj makra z SearchBar.</p>
+          </details>
+        </article>
+        <article>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+          <h3 data-en="Local MCP bridge">Lokalny most MCP</h3>
+          <p data-en="Connect Claude Code or another AI agent to write, proofread and translate captions. You choose which clients get access. External clients may send text to their provider.">Połącz Claude Code lub innego agenta AI, by tworzyć, poprawiać i tłumaczyć napisy. Ty przyznajesz dostęp. Zewnętrzny klient może wysyłać tekst do swojego dostawcy.</p>
+        </article>
+        <article>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><path d="m8 12 3 3 5-6"/></svg>
+          <h3 data-en="100% offline and private">100% offline i prywatnie</h3>
+          <p data-en="Your footage stays on your computer. Texther runs on Vulkan, Metal or CPU with no telemetry. Read and modify the code under the MIT license.">Nagrania zostają na komputerze. Texther korzysta z Vulkan, Metal lub CPU i nie zbiera telemetrii. Możesz przeglądać i zmieniać kod na licencji MIT.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="wrap block">
+      <h2 data-en="Install in three steps">Instalacja w trzech krokach</h2>
+      <ol>
+        <li><a href="#download"><span data-en="Download Texther">Pobierz Texther</span> <svg class="icon"><use href="#download"/></svg></a><p data-en="Choose Windows (.exe) or macOS (.dmg).">Wybierz Windows (.exe) lub macOS (.dmg).</p></li>
+        <li><strong data-en="Click Install">Kliknij „Instaluj”</strong><p data-en="Quit Premiere Pro and run the installer. On Mac, open the .pkg inside the disk image.">Zamknij Premiere Pro i uruchom instalator. Na Macu otwórz plik .pkg z obrazu dysku.</p></li>
+        <li><strong data-en="Open the panel">Otwórz panel</strong><p data-en="In Premiere Pro 25+ choose">W Premiere Pro 25+ wybierz</p><code>Window → Extensions → Texther</code></li>
+      </ol>
+    </section>
+
+    <section id="faq" class="wrap block">
+      <div class="closing">
+        <h2>FAQ</h2>
+        <a class="button" href="#download"><svg class="icon"><use href="#download"/></svg><span data-en="Get Texther">Pobierz Texther</span></a>
+      </div>
+      <div>
+        <details>
+          <summary data-en="Which versions of Premiere Pro are supported?">Które wersje Premiere Pro są obsługiwane?</summary>
+          <p data-en="Texther targets Adobe Premiere Pro 25–27. Check Adobe’s system requirements for your specific release too.">Texther jest przeznaczony do Adobe Premiere Pro 25–27. Sprawdź też wymagania systemowe Adobe dla swojej wersji.</p>
+        </details>
+        <details>
+          <summary data-en="Will it run on my computer?">Czy wtyczka zadziała na moim komputerze?</summary>
+          <p data-en="The plug-in targets Windows 10 (22H2) or 11 x64 and macOS 12 or later on Apple Silicon and Intel. You can transcribe on CPU without a dedicated GPU.">Wtyczka obsługuje Windows 10 (22H2) i 11 x64 oraz macOS 12 lub nowszy na Apple Silicon i Intel. Do transkrypcji wystarczy procesor CPU.</p>
+        </details>
+        <details>
+          <summary data-en="Can I transcribe without internet access?">Czy transkrypcja działa bez internetu?</summary>
+          <p data-en="Yes. Download the speech model once or import a local model file. Texther can then generate captions offline. The optional MCP bridge is off by default.">Tak. Pobierz model mowy raz lub zaimportuj go z pliku. Od tej chwili Texther tworzy napisy bez internetu. Opcjonalny most MCP jest domyślnie wyłączony.</p>
+        </details>
+        <details>
+          <summary data-en="Is commercial use free?">Czy mogę używać Texther w płatnych projektach?</summary>
+          <p data-en="Yes. Texther is free and open source under the MIT license. Adobe Premiere Pro requires its own license.">Tak. Texther jest darmowy i ma otwarty kod na licencji MIT. Adobe Premiere Pro wymaga osobnej licencji.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Texther</a>
+    <a href="https://github.com/buczkow-ski/texther/blob/HEAD/LICENSE" data-en="MIT license">Licencja MIT</a>
+    <a href="https://github.com/buczkow-ski/texther">GitHub <svg class="icon"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="download-title">
+    <h2 id="download-title"></h2>
+    <p role="status"></p>
+    <a href="https://github.com/buczkow-ski/texther/releases" data-en="View GitHub releases">Zobacz wydania na GitHubie</a>
+    <form method="dialog"><button class="button" data-en="Close">Zamknij</button></form>
+  </dialog>
+</body>
+</html>

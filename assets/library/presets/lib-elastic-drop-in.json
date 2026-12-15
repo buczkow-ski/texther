@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "lib-elastic-drop-in",
+  "name": "Elastic Drop In",
+  "mode": "in",
+  "durationSec": 0.86,
+  "requiredEffects": [
+    "AE.ADBE Motion",
+    "AE.ADBE Opacity"
+  ],
+  "channels": [
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              -0.38
+            ]
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.48,
+          "v": {
+            "rel": [
+              0,
+              0.036
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.68,
+          "v": {
+            "rel": [
+              0,
+              -0.014
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.84,
+          "v": {
+            "rel": [
+              0,
+              0.005
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    },
+    {
+      "channel": "motion.rotation",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": -7
+          },
+          "ease": "easeInOutQuint"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "rel": 1.8
+          },
+          "ease": "easeInOutQuint"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": 0
+          },
+          "ease": "easeInOutQuint"
+        }
+      ]
+    },
+    {
+      "channel": "opacity.opacity",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 0
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 0.45,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "drop",
+  "previewKeyframes": "tx-lib-drop"
+}

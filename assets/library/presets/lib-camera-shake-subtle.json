@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "id": "lib-camera-shake-subtle",
+  "name": "Camera Shake Subtle",
+  "mode": "in-out",
+  "durationSec": 0.77,
+  "requiredEffects": [
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.125,
+          "v": {
+            "rel": [
+              -0.006,
+              0.0042
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.25,
+          "v": {
+            "rel": [
+              0.00444,
+              -0.00516
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.375,
+          "v": {
+            "rel": [
+              -0.0039000000000000003,
+              -0.0007199999999999999
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "rel": [
+              0.0028799999999999997,
+              0.0039000000000000003
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.625,
+          "v": {
+            "rel": [
+              -0.00186,
+              -0.00252
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.75,
+          "v": {
+            "rel": [
+              0.0015,
+              0.00024
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.875,
+          "v": {
+            "rel": [
+              -0.00054,
+              0.00126
+            ]
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.12,
+          "v": {
+            "mul": 1.025
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.86,
+          "v": {
+            "mul": 1.025
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    }
+  ],
+  "previewClass": "shake",
+  "previewKeyframes": "tx-lib-shake"
+}

@@ -1,0 +1,35 @@
+{
+  "format": "texther.transcript",
+  "version": 1,
+  "createdAt": "2026-12-02T10:15:00.000Z",
+  "engine": {
+    "name": "whisper.cpp",
+    "version": "1.7.4",
+    "model": "fast",
+    "vad": "silero-v5.1.2",
+    "backend": "cpu"
+  },
+  "language": "th",
+  "languageProbability": 0.96,
+  "task": "transcribe",
+  "source": {
+    "kind": "file",
+    "path": "/media/th-short.wav"
+  },
+  "durationSec": 5.5,
+  "words": [
+    { "i": 0, "text": "สวัสดี", "start": 0.2, "end": 0.7, "p": 0.96, "seg": 0 },
+    { "i": 1, "text": "ครับ", "start": 0.7, "end": 1.0, "p": 0.98, "seg": 0 },
+    { "i": 2, "text": "วันนี้", "start": 1.05, "end": 1.5, "p": 0.97, "seg": 0 },
+    { "i": 3, "text": "เรา", "start": 1.5, "end": 1.8, "p": 0.99, "seg": 0 },
+    { "i": 4, "text": "มา", "start": 1.8, "end": 2.0, "p": 0.99, "seg": 0 },
+    { "i": 5, "text": "ทดสอบ", "start": 2.0, "end": 2.6, "p": 0.95, "seg": 0 },
+    { "i": 6, "text": "คำบรรยาย", "start": 2.6, "end": 3.3, "p": 0.94, "seg": 0 },
+    { "i": 7, "text": "ภาษาไทย", "start": 3.3, "end": 4.0, "p": 0.96, "seg": 0 },
+    { "i": 8, "text": "แบบ", "start": 4.05, "end": 4.4, "p": 0.97, "seg": 0 },
+    { "i": 9, "text": "ออฟไลน์", "start": 4.4, "end": 5.1, "p": 0.95, "seg": 0 }
+  ],
+  "segments": [
+    { "i": 0, "start": 0.2, "end": 5.1, "text": "สวัสดีครับวันนี้เรามาทดสอบคำบรรยายภาษาไทยแบบออฟไลน์", "firstWord": 0, "lastWord": 9 }
+  ]
+}

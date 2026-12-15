@@ -1,0 +1,11 @@
+# Texther profanity list — sr (Serbian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+курац*
+пичк*
+јеби*
+срање
+говно
+kurac*
+pick*

@@ -1,0 +1,9 @@
+# Texther profanity list — lv (Latvian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+pist*
+dirsa*
+sūds*
+mauka*
+bļe

@@ -1,0 +1,19 @@
+{
+  "lang": "fi",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 75,
+      "text": "korjaa väri"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 140,
+      "text": "hiljennä musiikkia"
+    },
+    {
+      "tcSec": 190,
+      "text": "leikkaa tauko"
+    }
+  ]
+}

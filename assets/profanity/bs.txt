@@ -1,0 +1,9 @@
+# Texther profanity list — bs (Bosnian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+kurac*
+pičk*
+jebi*
+sranje
+govno

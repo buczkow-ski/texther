@@ -1,0 +1,125 @@
+/* spec: UI_DESIGN §2 — Texther design tokens (Premiere-native dark + amber accent) */
+:root {
+  /* Surfaces & text */
+  --tx-bg-0: #1a1a1a;
+  --tx-bg-1: #232323;
+  --tx-bg-2: #2b2b2b;
+  --tx-bg-3: #333333;
+  --tx-bg-4: #3d3d3d;
+  --tx-border-1: #3a3a3a;
+  --tx-border-2: #4a4a4a;
+  --tx-text-1: #e6e6e6;
+  --tx-text-2: #b3b3b3;
+  --tx-text-3: #808080;
+  --tx-text-disabled: #5f5f5f;
+  --tx-scrim: rgba(0, 0, 0, 0.55);
+
+  /* Accent & status */
+  --tx-accent: #f59e0b;
+  --tx-accent-strong: #d97706;
+  --tx-accent-hover: #fbbf24;
+  --tx-accent-soft: rgba(245, 158, 11, 0.14);
+  --tx-accent-text: #1a1205;
+  --tx-success: #22c55e;
+  --tx-warning: #eab308;
+  --tx-error: #ef4444;
+  --tx-info: #38bdf8;
+  --tx-silence: rgba(239, 68, 68, 0.35);
+  --tx-breath: rgba(56, 189, 248, 0.35);
+  --tx-overlay-guide: rgba(255, 255, 255, 0.35);
+  --tx-dim-outside: rgba(0, 0, 0, 0.45);
+
+  /* Typography */
+  --tx-font: "Adobe Clean", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --tx-font-mono: "Source Code Pro", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Spacing (4px grid) */
+  --tx-space-1: 2px;
+  --tx-space-2: 4px;
+  --tx-space-3: 6px;
+  --tx-space-4: 8px;
+  --tx-space-5: 12px;
+  --tx-space-6: 16px;
+  --tx-space-7: 24px;
+  --tx-space-8: 32px;
+
+  /* Controls & density */
+  --tx-control-h: 24px;
+  --tx-gap-v: 12px;
+
+  /* Radii */
+  --tx-radius-s: 3px;
+  --tx-radius-m: 5px;
+  --tx-radius-l: 8px;
+
+  /* Elevation */
+  --tx-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --tx-shadow-2: 0 6px 18px rgba(0, 0, 0, 0.5);
+  --tx-shadow-3: 0 12px 40px rgba(0, 0, 0, 0.6);
+
+  /* Motion */
+  --tx-dur-fast: 90ms;
+  --tx-dur: 160ms;
+  --tx-dur-slow: 260ms;
+  --tx-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Z layers */
+  --tx-z-pane: 1;
+  --tx-z-dropzones: 20;
+  --tx-z-popover: 40;
+  --tx-z-toast: 60;
+  --tx-z-modal: 80;
+  --tx-z-drag: 100;
+}
+
+[data-density="compact"] {
+  --tx-control-h: 22px;
+  --tx-gap-v: 9px;
+}
+
+[data-ppro-theme="darkest"] {
+  --tx-bg-0: #161616;
+  --tx-bg-1: #1e1e1e;
+  --tx-bg-2: #262626;
+  --tx-bg-3: #2f2f2f;
+  --tx-bg-4: #393939;
+  --tx-border-1: #333333;
+  --tx-border-2: #444444;
+}
+
+[data-ppro-theme="dark"] {
+  --tx-bg-0: #1f1f1f;
+  --tx-bg-1: #282828;
+  --tx-bg-2: #313131;
+  --tx-bg-3: #3a3a3a;
+  --tx-bg-4: #444444;
+  --tx-border-1: #414141;
+  --tx-border-2: #525252;
+}
+
+[data-ppro-theme="medium"] {
+  --tx-bg-0: #2e2e2e;
+  --tx-bg-1: #383838;
+  --tx-bg-2: #424242;
+  --tx-bg-3: #4c4c4c;
+  --tx-bg-4: #575757;
+  --tx-border-1: #525252;
+  --tx-border-2: #666666;
+  --tx-text-1: #f0f0f0;
+  --tx-text-2: #c8c8c8;
+  --tx-text-3: #9a9a9a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tx-dur-fast: 0ms;
+    --tx-dur: 0ms;
+    --tx-dur-slow: 0ms;
+  }
+}
+
+[data-reduce-motion="true"] {
+  --tx-dur-fast: 0ms;
+  --tx-dur: 0ms;
+  --tx-dur-slow: 0ms;
+}

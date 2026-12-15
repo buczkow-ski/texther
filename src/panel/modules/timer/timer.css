@@ -1,0 +1,32 @@
+/* spec: UI_DESIGN §6 — Timer tab styles */
+.tx-tool-timer {
+  gap: var(--tx-space-4);
+}
+
+.tx-tool-timer__meta {
+  min-width: 0;
+  gap: var(--tx-space-1);
+}
+
+.tx-tool-timer__stats {
+  gap: var(--tx-space-4);
+}
+
+.tx-tool-timer__row {
+  gap: var(--tx-space-2);
+  align-items: center;
+}
+
+.tx-tool-timer__edit-row {
+  gap: var(--tx-space-2);
+  flex-wrap: wrap;
+}
+
+.tx-tool-timer__rate-input {
+  width: 84px;
+  min-width: 64px;
+}
+
+.tx-tool-timer__project-card {
+  gap: var(--tx-space-3);
+}

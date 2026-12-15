@@ -1,0 +1,19 @@
+{
+  "lang": "es",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 70,
+      "text": "bajar música"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 140,
+      "text": "cortar silencio"
+    },
+    {
+      "tcSec": 195,
+      "text": "corregir título"
+    }
+  ]
+}

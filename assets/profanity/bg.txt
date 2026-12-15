@@ -1,0 +1,9 @@
+# Texther profanity list — bg (Bulgarian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+майната
+путка*
+кур*
+еба*
+лайна

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "lib-zoom-punch-out",
+  "name": "Zoom Punch Out",
+  "mode": "transition",
+  "durationSec": 0.46,
+  "requiredEffects": [
+    "AE.ADBE Motion",
+    "AE.ADBE Gaussian Blur 2"
+  ],
+  "channels": [
+    {
+      "channel": "motion.scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 1.58
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.58,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.8,
+          "v": {
+            "mul": 1.06
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Gaussian Blur 2.blurriness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 48
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.64,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    }
+  ],
+  "previewClass": "zoom-out",
+  "previewKeyframes": "tx-lib-zoom-out"
+}

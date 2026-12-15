@@ -1,0 +1,10 @@
+# Texther profanity list — ro (Romanian)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+pula*
+pulă
+pizd*
+fut*
+cacat*
+căcat*

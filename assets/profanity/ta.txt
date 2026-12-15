@@ -1,0 +1,8 @@
+# Texther profanity list — ta (Tamil)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+தேவடியா
+புண்டை
+ஓத்தா
+மயிரு

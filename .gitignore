@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.venv-native/
+native/.deps/
+native/build*/
+sdk/
+models/*.bin
+*.part
+.DS_Store
+Thumbs.db

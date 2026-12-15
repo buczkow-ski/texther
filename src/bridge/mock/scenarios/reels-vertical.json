@@ -1,0 +1,48 @@
+{
+  "name": "reels-vertical",
+  "projectName": "Reels_Short.prproj",
+  "projectPath": "/projects/Reels_Short.prproj",
+  "documentID": "doc-reels-001",
+  "activeSequenceId": "seq-reels",
+  "items": [
+    { "nodeId": "pi-talk", "name": "TalkingHead_9x16.mp4", "mediaPath": "/media/TalkingHead_9x16.mp4", "type": "clip" },
+    { "nodeId": "pi-broll", "name": "Broll_Desk.mp4", "mediaPath": "/media/Broll_Desk.mp4", "type": "clip" }
+  ],
+  "sequences": [
+    {
+      "sequenceId": "seq-reels",
+      "name": "Reel 9x16",
+      "timebase": "8467200000",
+      "width": 1080,
+      "height": 1920,
+      "audioSampleRate": 48000,
+      "playheadTicks": "0",
+      "inTicks": "0",
+      "outTicks": "3810240000000",
+      "videoTracks": [
+        {
+          "name": "V1",
+          "clips": [
+            { "nodeId": "r-v1-1", "name": "TalkingHead_9x16.mp4", "startTicks": "0", "endTicks": "3810240000000", "projectItemNodeId": "pi-talk", "mediaPath": "/media/TalkingHead_9x16.mp4", "selected": true }
+          ]
+        },
+        {
+          "name": "V2",
+          "clips": [
+            { "nodeId": "r-v2-1", "name": "Broll_Desk.mp4", "startTicks": "1270080000000", "endTicks": "2032128000000", "projectItemNodeId": "pi-broll", "mediaPath": "/media/Broll_Desk.mp4" }
+          ]
+        },
+        { "name": "V3", "clips": [] }
+      ],
+      "audioTracks": [
+        {
+          "name": "A1",
+          "clips": [
+            { "nodeId": "r-a1-1", "name": "TalkingHead_9x16.mp4", "startTicks": "0", "endTicks": "3810240000000", "projectItemNodeId": "pi-talk", "mediaPath": "/media/TalkingHead_9x16.mp4" }
+          ]
+        }
+      ],
+      "markers": []
+    }
+  ]
+}

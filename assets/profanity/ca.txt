@@ -1,0 +1,9 @@
+# Texther profanity list — ca (Catalan)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+merda*
+puta*
+collons
+fotre*
+fill de puta

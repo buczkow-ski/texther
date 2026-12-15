@@ -1,0 +1,10 @@
+# Texther profanity list — no (Norwegian)
+# Source: LDNOOBW (https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/25e6799b44a0921f95382e60072009b408135361/no, commit 25e6799b44a0921f95382e60072009b408135361) + Texther starter curation
+# License: CC-BY-4.0 (LDNOOBW) / MIT (Texther additions)
+
+faen
+jævla*
+dritt*
+kuk*
+fitte*
+helvete

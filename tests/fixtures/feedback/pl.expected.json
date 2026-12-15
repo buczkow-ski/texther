@@ -1,0 +1,123 @@
+{
+  "lang": "pl",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 135,
+      "text": "popraw kolor"
+    },
+    {
+      "tcSec": 80,
+      "endSec": 95,
+      "text": "za głośna muzyka"
+    },
+    {
+      "tcSec": 190,
+      "text": "literówka"
+    },
+    {
+      "tcSec": 3725,
+      "text": "zmień planszę końcową"
+    },
+    {
+      "tcSec": 65,
+      "text": "za długie przejście"
+    },
+    {
+      "tcSec": 150,
+      "text": "ściszyć tło"
+    },
+    {
+      "tcSec": 312,
+      "text": "wyciąć pauzę"
+    },
+    {
+      "tcSec": 600,
+      "text": "dodać napis"
+    },
+    {
+      "tcSec": 45,
+      "text": "korekta ekspozycji"
+    },
+    {
+      "tcSec": 1,
+      "text": "czarny kadr"
+    },
+    {
+      "tcSec": 3,
+      "text": "przeskok audio"
+    },
+    {
+      "tcSec": 3900,
+      "text": "druga część wywiadu"
+    },
+    {
+      "tcSec": 7800,
+      "text": "błąd w podpisie"
+    },
+    {
+      "tcSec": 45,
+      "endSec": 65,
+      "text": "skrócić intro"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 135,
+      "text": "wyciszyć szum"
+    },
+    {
+      "tcSec": 260,
+      "text": "wrzucić B-roll"
+    },
+    {
+      "tcSec": 305,
+      "text": "przybliżyć twarz"
+    },
+    {
+      "tcSec": 85,
+      "text": "dodać efekt przejścia"
+    },
+    {
+      "tcSec": 50,
+      "text": "logo w prawym rogu"
+    },
+    {
+      "tcSec": 3725,
+      "text": "zmiana kamery"
+    },
+    {
+      "tcSec": 15.4,
+      "text": "przesunąć klatkę"
+    },
+    {
+      "tcSec": 90,
+      "text": "za szybki montaż"
+    },
+    {
+      "tcSec": 3723,
+      "text": "sprawdzić synchronizację"
+    },
+    {
+      "tcSec": 370,
+      "endSec": 400,
+      "text": "powtórzone ujęcie"
+    },
+    {
+      "tcSec": 450,
+      "text": "dodać dźwięk przejścia"
+    },
+    {
+      "tcSec": 495,
+      "text": "poprawić literówkę w nazwisku\ni sprawdzić wielkość czcionki"
+    },
+    {
+      "tcSec": 540,
+      "endSec": 560,
+      "text": "podbić głośność głosu"
+    },
+    {
+      "tcSec": 605,
+      "text": "usunąć pusty kadr"
+    }
+  ]
+}

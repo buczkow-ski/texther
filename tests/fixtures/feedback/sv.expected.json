@@ -1,0 +1,19 @@
+{
+  "lang": "sv",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 75,
+      "text": "justera färg"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 140,
+      "text": "sänk musiken"
+    },
+    {
+      "tcSec": 190,
+      "text": "klipp paus"
+    }
+  ]
+}

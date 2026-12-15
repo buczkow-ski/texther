@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "lib-float-loop",
+  "name": "Float Loop",
+  "mode": "loop",
+  "durationSec": 3.2,
+  "requiredEffects": [
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "rel": [
+              0,
+              -0.028
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "float",
+  "previewKeyframes": "tx-lib-float"
+}

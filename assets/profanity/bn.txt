@@ -1,0 +1,8 @@
+# Texther profanity list — bn (Bengali)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+হারামজাদা
+শালা
+কুত্তা
+বালের

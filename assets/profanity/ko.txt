@@ -1,0 +1,10 @@
+# Texther profanity list — ko (Korean)
+# Source: LDNOOBW (https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/25e6799b44a0921f95382e60072009b408135361/ko, commit 25e6799b44a0921f95382e60072009b408135361) + Texther starter curation
+# License: CC-BY-4.0 (LDNOOBW) / MIT (Texther additions)
+
+씨발
+시발
+병신
+개새끼
+좆*
+미친놈

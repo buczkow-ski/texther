@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "lib-gentle-tilt-drift",
+  "name": "Gentle Tilt Drift",
+  "mode": "loop",
+  "durationSec": 4.6,
+  "requiredEffects": [
+    "AE.ADBE Motion"
+  ],
+  "channels": [
+    {
+      "channel": "motion.rotation",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": 0
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.25,
+          "v": {
+            "rel": 1.8
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.75,
+          "v": {
+            "rel": -1.8
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": 0
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    },
+    {
+      "channel": "motion.position",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 0.5,
+          "v": {
+            "rel": [
+              0.012,
+              -0.009
+            ]
+          },
+          "ease": "sine-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "rel": [
+              0,
+              0
+            ]
+          },
+          "ease": "sine-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "tilt",
+  "previewKeyframes": "tx-lib-tilt"
+}

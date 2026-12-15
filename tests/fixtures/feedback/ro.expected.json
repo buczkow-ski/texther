@@ -1,0 +1,19 @@
+{
+  "lang": "ro",
+  "fps": 25,
+  "items": [
+    {
+      "tcSec": 70,
+      "text": "corectează culoarea"
+    },
+    {
+      "tcSec": 120,
+      "endSec": 140,
+      "text": "scade muzica"
+    },
+    {
+      "tcSec": 195,
+      "text": "taie pauza"
+    }
+  ]
+}

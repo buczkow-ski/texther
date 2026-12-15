@@ -1,0 +1,10 @@
+# Texther profanity list — sk (Slovak)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+kurv*
+pič*
+mrd*
+kokot*
+jeb*
+hovno

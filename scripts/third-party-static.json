@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "name": "whisper.cpp",
+      "version": "1.7.6",
+      "license": "MIT",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "usage": "Local offline speech-to-text inference (CPU / Vulkan / Metal)"
+    },
+    {
+      "name": "ggml",
+      "version": "bundled with whisper.cpp",
+      "license": "MIT",
+      "url": "https://github.com/ggml-org/ggml",
+      "usage": "Tensor runtime for whisper.cpp and GGML Silero VAD"
+    },
+    {
+      "name": "Silero VAD",
+      "version": "5.1.2",
+      "license": "MIT",
+      "url": "https://github.com/snakers4/silero-vad",
+      "usage": "Voice Activity Detection GGML model (executed via whisper.cpp)"
+    },
+    {
+      "name": "miniaudio",
+      "version": "0.11.22",
+      "license": "MIT-0 / Public Domain",
+      "url": "https://github.com/mackron/miniaudio",
+      "usage": "Single-header WAV/MP3/FLAC audio decoding"
+    },
+    {
+      "name": "json2.js",
+      "version": "2017-06-12",
+      "license": "Public Domain",
+      "url": "https://github.com/douglascrockford/JSON-js",
+      "usage": "ES3 JSON polyfill for Premiere ExtendScript"
+    },
+    {
+      "name": "LDNOOBW Profanity Lists",
+      "version": "upstream",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words",
+      "usage": "Offline profanity dictionaries for Auto Censor"
+    }
+  ]
+}

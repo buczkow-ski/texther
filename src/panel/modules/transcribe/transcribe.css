@@ -1,0 +1,31 @@
+/* spec: UI_DESIGN §6 — Transcribe & Caption Editor styles */
+.tx-tool-transcribe {
+  gap: var(--tx-space-5);
+}
+
+.tx-tool-transcribe__segments {
+  max-height: 280px;
+  overflow: auto;
+}
+
+.tx-tool-transcribe__row {
+  align-items: flex-start;
+  gap: var(--tx-space-2);
+  padding: var(--tx-space-1) 0;
+  box-sizing: border-box;
+}
+
+.tx-tool-transcribe__tc {
+  flex: 0 0 auto;
+  min-width: 44px;
+  padding-top: var(--tx-space-2);
+}
+
+.tx-tool-transcribe__segments .tx-input,
+.tx-tool-transcribe__textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  line-height: 1.35;
+  font-family: inherit;
+}

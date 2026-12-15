@@ -1,0 +1,23 @@
+/* spec: UI_DESIGN §6 — SearchBar tab styles */
+.tx-tool-search {
+  gap: var(--tx-space-4);
+}
+
+.tx-tool-search__results {
+  gap: var(--tx-space-1);
+}
+
+.tx-tool-search__item {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.tx-tool-search__macros {
+  gap: var(--tx-space-2);
+}
+
+.tx-tool-search__macro-row {
+  gap: var(--tx-space-2);
+  align-items: center;
+}

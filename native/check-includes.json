@@ -1,0 +1,27 @@
+{
+  "global": [
+    "native/libs/tx_base/include",
+    "native/libs/tx_net/include",
+    "native/libs/tx_audio/include",
+    "native/libs/tx_stt/include",
+    "native/libs/tx_vision/include",
+    "native/libs/tx_video/include",
+    "native/libs/tx_image/include",
+    "native/libs/tx_platform/include",
+    "native/helper/src",
+    "native/premiere/importer",
+    "native/premiere/control_surface",
+    "native/premiere/extendscript_lib",
+    "native/tests"
+  ],
+  "optional_deps": [
+    "native/.deps/miniaudio",
+    "native/.deps/whisper/include",
+    "native/.deps/whisper/ggml/include"
+  ],
+  "defines": [
+    "TEXTHER_VERSION=\"0.1.0\"",
+    "NOMINMAX",
+    "WIN32_LEAN_AND_MEAN"
+  ]
+}

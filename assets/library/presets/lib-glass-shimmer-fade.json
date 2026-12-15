@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "id": "lib-glass-shimmer-fade",
+  "name": "Glass Shimmer Fade",
+  "mode": "in",
+  "durationSec": 1.15,
+  "requiredEffects": [
+    "AE.ADBE Brightness & Contrast 2",
+    "AE.ADBE Gaussian Blur 2",
+    "AE.ADBE Crop",
+    "AE.ADBE Opacity"
+  ],
+  "channels": [
+    {
+      "channel": "effect.AE.ADBE Brightness & Contrast 2.brightness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 0
+          },
+          "ease": "cubic-in"
+        },
+        {
+          "t": 0.33,
+          "v": {
+            "abs": 53
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Gaussian Blur 2.blurriness",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 18
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.77,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "effect.AE.ADBE Crop.right",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "abs": 100
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 0.65,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        },
+        {
+          "t": 1,
+          "v": {
+            "abs": 0
+          },
+          "ease": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "channel": "opacity.opacity",
+      "keys": [
+        {
+          "t": 0,
+          "v": {
+            "mul": 0
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 0.45,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 1,
+          "v": {
+            "mul": 1
+          },
+          "ease": "cubic-in-out"
+        }
+      ]
+    }
+  ],
+  "previewClass": "shimmer",
+  "previewKeyframes": "tx-lib-shimmer"
+}

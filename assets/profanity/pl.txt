@@ -1,0 +1,41 @@
+# Texther profanity list — pl (Polish)
+# Source: LDNOOBW (https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/25e6799b44a0921f95382e60072009b408135361/pl, commit 25e6799b44a0921f95382e60072009b408135361) + Texther starter curation
+# License: CC-BY-4.0 (LDNOOBW) / MIT (Texther additions)
+
+# Curated Polish inflection prefixes (LOCALIZATION §3.4)
+kurw*
+kurew*
+skurw*
+pierdol*
+pierdoł*
+spierdal*
+wypierdal*
+opierdal*
+jeb*
+zjeb*
+pojeb*
+wyjeb*
+chuj*
+huj*
+pizd*
+piźd*
+sukinsyn*
+gówn*
+gown*
+dup*
+fiut*
+cipk*
+sra*
+jasna cholera
+do cholery
+@allow duplikat
+@allow duplikacja
+@allow duplikować
+@allow dupleks
+@allow kurczak
+@allow kura
+@allow kurier
+@allow kurs
+@allow kursant
+@allow sracz
+@allow pedałować

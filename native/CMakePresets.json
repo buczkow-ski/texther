@@ -1,0 +1,196 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "TEXTHER_BUILD_HELPER": "ON",
+        "TEXTHER_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "win-msvc",
+      "displayName": "Windows x64 (MSVC + Vulkan)",
+      "inherits": "base",
+      "generator": "Ninja Multi-Config",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "TEXTHER_GPU": "VULKAN",
+        "TEXTHER_GGML_CPU_VARIANTS": "ON",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      }
+    },
+    {
+      "name": "win-clangcl",
+      "displayName": "Windows x64 (clang-cl + Vulkan)",
+      "inherits": "win-msvc",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl"
+      }
+    },
+    {
+      "name": "win-zig-local",
+      "displayName": "Windows x64 Local Dev (Zig CPU-only)",
+      "inherits": "base",
+      "generator": "Ninja",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/zig-x86_64-windows-gnu.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "TEXTHER_GPU": "NONE",
+        "TEXTHER_GGML_CPU_VARIANTS": "OFF"
+      }
+    },
+    {
+      "name": "mac-arm64",
+      "displayName": "macOS arm64 (Apple Clang + Metal)",
+      "inherits": "base",
+      "generator": "Ninja Multi-Config",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0",
+        "TEXTHER_GPU": "METAL",
+        "TEXTHER_GGML_CPU_VARIANTS": "OFF"
+      }
+    },
+    {
+      "name": "mac-x64",
+      "displayName": "macOS x86_64 (Apple Clang + Metal)",
+      "inherits": "mac-arm64",
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "x86_64"
+      }
+    },
+    {
+      "name": "portable-asan",
+      "displayName": "Portable Libraries + Tests (ASan/UBSan)",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "TEXTHER_PORTABLE_ONLY": "ON",
+        "TEXTHER_BUILD_HELPER": "OFF",
+        "TEXTHER_GPU": "NONE",
+        "TEXTHER_GGML_CPU_VARIANTS": "OFF",
+        "TEXTHER_SANITIZE": "address;undefined",
+        "TEXTHER_WERROR": "ON"
+      }
+    },
+    {
+      "name": "ci-win-msvc",
+      "displayName": "CI Windows x64 (MSVC + Vulkan + Werror)",
+      "inherits": "win-msvc",
+      "cacheVariables": {
+        "TEXTHER_WERROR": "ON"
+      }
+    },
+    {
+      "name": "ci-win-clangcl",
+      "displayName": "CI Windows x64 (clang-cl + Vulkan + Werror)",
+      "inherits": "win-clangcl",
+      "cacheVariables": {
+        "TEXTHER_WERROR": "ON"
+      }
+    },
+    {
+      "name": "ci-mac-arm64",
+      "displayName": "CI macOS arm64 (Metal + Werror)",
+      "inherits": "mac-arm64",
+      "cacheVariables": {
+        "TEXTHER_WERROR": "ON"
+      }
+    },
+    {
+      "name": "ci-mac-x64",
+      "displayName": "CI macOS x86_64 (Metal + Werror)",
+      "inherits": "mac-x64",
+      "cacheVariables": {
+        "TEXTHER_WERROR": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "win-msvc", "configurePreset": "win-msvc", "configuration": "Release" },
+    { "name": "win-clangcl", "configurePreset": "win-clangcl", "configuration": "Release" },
+    { "name": "win-zig-local", "configurePreset": "win-zig-local" },
+    { "name": "mac-arm64", "configurePreset": "mac-arm64", "configuration": "Release" },
+    { "name": "mac-x64", "configurePreset": "mac-x64", "configuration": "Release" },
+    { "name": "portable-asan", "configurePreset": "portable-asan" },
+    { "name": "ci-win-msvc", "configurePreset": "ci-win-msvc", "configuration": "Release" },
+    { "name": "ci-win-clangcl", "configurePreset": "ci-win-clangcl", "configuration": "Release" },
+    { "name": "ci-mac-arm64", "configurePreset": "ci-mac-arm64", "configuration": "Release" },
+    { "name": "ci-mac-x64", "configurePreset": "ci-mac-x64", "configuration": "Release" }
+  ],
+  "testPresets": [
+    {
+      "name": "win-msvc",
+      "configurePreset": "win-msvc",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "win-clangcl",
+      "configurePreset": "win-clangcl",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "win-zig-local",
+      "configurePreset": "win-zig-local",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "mac-arm64",
+      "configurePreset": "mac-arm64",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "mac-x64",
+      "configurePreset": "mac-x64",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "portable-asan",
+      "configurePreset": "portable-asan",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ci-win-msvc",
+      "configurePreset": "ci-win-msvc",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ci-mac-arm64",
+      "configurePreset": "ci-mac-arm64",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ci-mac-x64",
+      "configurePreset": "ci-mac-x64",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

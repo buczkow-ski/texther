@@ -1,0 +1,43 @@
+{
+  "format": "texther.transcript",
+  "version": 1,
+  "createdAt": "2026-12-02T10:20:00.000Z",
+  "engine": {
+    "name": "whisper.cpp",
+    "version": "1.7.4",
+    "model": "fast",
+    "vad": "silero-v5.1.2",
+    "backend": "cpu"
+  },
+  "language": "en",
+  "languageProbability": 0.99,
+  "task": "transcribe",
+  "source": {
+    "kind": "sequence",
+    "sequenceId": "seq_cuts_01",
+    "sequenceName": "Cut Aware Demo",
+    "projectKey": "9988776655443322",
+    "range": { "startSec": 0, "endSec": 8.0 },
+    "tracks": [0],
+    "frameRate": { "fps": 25, "dropFrame": false }
+  },
+  "durationSec": 8.0,
+  "words": [
+    { "i": 0, "text": "First", "start": 0.2, "end": 0.6, "p": 0.98, "seg": 0 },
+    { "i": 1, "text": "camera", "start": 0.64, "end": 1.12, "p": 0.98, "seg": 0 },
+    { "i": 2, "text": "angle", "start": 1.16, "end": 1.6, "p": 0.97, "seg": 0 },
+    { "i": 3, "text": "now", "start": 1.64, "end": 1.96, "p": 0.98, "seg": 0 },
+    { "i": 4, "text": "cuts", "start": 2.04, "end": 2.48, "p": 0.97, "seg": 0 },
+    { "i": 5, "text": "to", "start": 2.52, "end": 2.72, "p": 0.99, "seg": 0 },
+    { "i": 6, "text": "second", "start": 2.76, "end": 3.36, "p": 0.98, "seg": 0 },
+    { "i": 7, "text": "camera", "start": 3.4, "end": 3.96, "p": 0.97, "seg": 0 },
+    { "i": 8, "text": "bridging", "start": 4.2, "end": 4.8, "p": 0.96, "seg": 0 },
+    { "i": 9, "text": "across", "start": 4.84, "end": 5.36, "p": 0.97, "seg": 0 },
+    { "i": 10, "text": "the", "start": 5.4, "end": 5.6, "p": 0.99, "seg": 0 },
+    { "i": 11, "text": "third", "start": 5.64, "end": 6.12, "p": 0.98, "seg": 0 },
+    { "i": 12, "text": "shot.", "start": 6.16, "end": 6.68, "p": 0.98, "seg": 0 }
+  ],
+  "segments": [
+    { "i": 0, "start": 0.2, "end": 6.68, "text": "First camera angle now cuts to second camera bridging across the third shot.", "firstWord": 0, "lastWord": 12 }
+  ]
+}

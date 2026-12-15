@@ -1,0 +1,10 @@
+# Texther profanity list — vi (Vietnamese)
+# Source: Texther community starter list (offline curated)
+# License: MIT
+
+địt*
+đụ*
+lồn*
+cặc*
+đéo
+vãi lồn

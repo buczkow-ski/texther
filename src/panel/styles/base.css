@@ -1,0 +1,125 @@
+/* spec: UI_DESIGN §2.4, §9 — base resets, typography, accessibility focus rings */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--tx-bg-0);
+  color: var(--tx-text-1);
+  font-family: var(--tx-font);
+  font-size: 12px;
+  line-height: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tx-bg-1), 0 0 0 4px var(--tx-accent);
+}
+
+.tx-mono {
+  font-family: var(--tx-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-caption {
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--tx-text-2);
+}
+
+.tx-title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.tx-display {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.tx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tx-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tx-border-2) transparent;
+}
+
+/* Flex layout & form label utilities */
+.tx-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tx-gap-v);
+  min-width: 0;
+}
+
+.tx-col > p {
+  margin: 0;
+  line-height: 18px;
+}
+
+.tx-col > .tx-notice {
+  margin-bottom: 0;
+}
+
+.tx-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tx-space-4);
+  min-width: 0;
+}
+
+.tx-row--between {
+  justify-content: space-between;
+}
+
+.tx-row--wrap {
+  flex-wrap: wrap;
+}
+
+.tx-row--nowrap {
+  flex-wrap: nowrap;
+}
+
+.tx-row > .tx-section {
+  margin-bottom: 0;
+}
+
+.tx-label {
+  color: var(--tx-text-2);
+  font-weight: 500;
+}
