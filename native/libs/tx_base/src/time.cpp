@@ -25,7 +25,7 @@ std::string now_iso8601_utc() {
   const auto ms = duration_cast<milliseconds>(now.time_since_epoch()) % 1000;
   const std::time_t tt = system_clock::to_time_t(now);
   const std::tm tm = utc_tm(tt);
-  char buf[40];
+  char buf[96];
   std::snprintf(buf, sizeof(buf), "%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
                 tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday,
                 tm.tm_hour, tm.tm_min, tm.tm_sec, static_cast<int>(ms.count()));
@@ -35,7 +35,7 @@ std::string now_iso8601_utc() {
 std::string today_yyyymmdd_utc() {
   const std::time_t tt = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
   const std::tm tm = utc_tm(tt);
-  char buf[16];
+  char buf[48];
   std::snprintf(buf, sizeof(buf), "%04d%02d%02d", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday);
   return std::string(buf);
 }

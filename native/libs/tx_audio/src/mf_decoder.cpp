@@ -21,7 +21,7 @@ namespace tx::audio {
 struct MfDecoder::Impl {
 #if defined(_WIN32) && defined(TX_HAVE_MF)
   IMFSourceReader* reader = nullptr;
-  DWORD stream_index = MF_SOURCE_READER_FIRST_AUDIO_STREAM;
+  DWORD stream_index = static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM);
   std::vector<float> pending;
   size_t pending_offset = 0;
   double cursor_sec = 0.0;
@@ -88,7 +88,7 @@ Result<AudioInfo> MfDecoder::open(const std::filesystem::path& path, int stream)
   }
 
   // Resolve the Nth audio stream when stream >= 0
-  DWORD selected_stream = MF_SOURCE_READER_FIRST_AUDIO_STREAM;
+  DWORD selected_stream = static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM);
   if (stream >= 0) {
     int audio_found = 0;
     bool matched = false;
@@ -116,7 +116,7 @@ Result<AudioInfo> MfDecoder::open(const std::filesystem::path& path, int stream)
   }
   impl_->stream_index = selected_stream;
 
-  impl_->reader->SetStreamSelection(MF_SOURCE_READER_ALL_STREAMS, FALSE);
+  impl_->reader->SetStreamSelection(static_cast<DWORD>(MF_SOURCE_READER_ALL_STREAMS), FALSE);
   hr = impl_->reader->SetStreamSelection(impl_->stream_index, TRUE);
   if (FAILED(hr)) {
     return make_error("DECODE_FAILED", "Failed to select MF audio stream");
@@ -141,7 +141,7 @@ Result<AudioInfo> MfDecoder::open(const std::filesystem::path& path, int stream)
   PROPVARIANT var;
   PropVariantInit(&var);
   double duration = 0.0;
-  if (SUCCEEDED(impl_->reader->GetPresentationAttribute(MF_SOURCE_READER_MEDIASOURCE, MF_PD_DURATION, &var))) {
+  if (SUCCEEDED(impl_->reader->GetPresentationAttribute(static_cast<DWORD>(MF_SOURCE_READER_MEDIASOURCE), MF_PD_DURATION, &var))) {
     if (var.vt == VT_UI8) duration = static_cast<double>(var.uhVal.QuadPart) / 1e7;
     PropVariantClear(&var);
   }

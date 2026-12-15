@@ -27,7 +27,7 @@ struct MfFrameSource::Impl {
 
   Result<void> refresh_media_type(VideoInfo& info) {
     IMFMediaType* actual = nullptr;
-    HRESULT hr = reader->GetCurrentMediaType(MF_SOURCE_READER_FIRST_VIDEO_STREAM, &actual);
+    HRESULT hr = reader->GetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_VIDEO_STREAM), &actual);
     if (FAILED(hr) || !actual) return make_error("DECODE_FAILED", "Failed to read MF video media type");
 
     UINT32 w = 0, h = 0;
@@ -98,15 +98,15 @@ Result<VideoInfo> MfFrameSource::open(const std::filesystem::path& path) {
     return make_error("DECODE_FAILED", "MFCreateSourceReaderFromURL failed for video", tx::path_to_utf8(path));
   }
 
-  impl_->reader->SetStreamSelection(MF_SOURCE_READER_ALL_STREAMS, FALSE);
-  impl_->reader->SetStreamSelection(MF_SOURCE_READER_FIRST_VIDEO_STREAM, TRUE);
+  impl_->reader->SetStreamSelection(static_cast<DWORD>(MF_SOURCE_READER_ALL_STREAMS), FALSE);
+  impl_->reader->SetStreamSelection(static_cast<DWORD>(MF_SOURCE_READER_FIRST_VIDEO_STREAM), TRUE);
 
   IMFMediaType* partial = nullptr;
   hr = MFCreateMediaType(&partial);
   if (FAILED(hr) || !partial) return make_error("DECODE_FAILED", "MFCreateMediaType failed");
   partial->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Video);
   partial->SetGUID(MF_MT_SUBTYPE, MFVideoFormat_RGB32);
-  hr = impl_->reader->SetCurrentMediaType(MF_SOURCE_READER_FIRST_VIDEO_STREAM, nullptr, partial);
+  hr = impl_->reader->SetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_VIDEO_STREAM), nullptr, partial);
   partial->Release();
   if (FAILED(hr)) return make_error("DECODE_FAILED", "Failed to configure MF RGB32 output");
 
@@ -115,7 +115,7 @@ Result<VideoInfo> MfFrameSource::open(const std::filesystem::path& path) {
 
   PROPVARIANT var;
   PropVariantInit(&var);
-  if (SUCCEEDED(impl_->reader->GetPresentationAttribute(MF_SOURCE_READER_MEDIASOURCE, MF_PD_DURATION, &var))) {
+  if (SUCCEEDED(impl_->reader->GetPresentationAttribute(static_cast<DWORD>(MF_SOURCE_READER_MEDIASOURCE), MF_PD_DURATION, &var))) {
     if (var.vt == VT_UI8) info_.duration_sec = static_cast<double>(var.uhVal.QuadPart) / 1e7;
     PropVariantClear(&var);
   }
@@ -157,7 +157,7 @@ Result<std::optional<Frame>> MfFrameSource::next() {
     DWORD flags = 0;
     LONGLONG ts = 0;
     IMFSample* sample = nullptr;
-    HRESULT hr = impl_->reader->ReadSample(MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, nullptr, &flags, &ts, &sample);
+    HRESULT hr = impl_->reader->ReadSample(static_cast<DWORD>(MF_SOURCE_READER_FIRST_VIDEO_STREAM), 0, nullptr, &flags, &ts, &sample);
     if (FAILED(hr)) return make_error("DECODE_FAILED", "MF ReadSample failed");
 
     if (flags & MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED) {

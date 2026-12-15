@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.28)
 project(Texther VERSION 0.1.0 LANGUAGES C CXX)
 
 if(APPLE)
-  enable_language(OBJCXX)
+  enable_language(OBJC OBJCXX)
 endif()
 
 set(CMAKE_CXX_STANDARD 20)
