@@ -15,6 +15,7 @@ namespace tx::stt {
 Result<std::vector<float>> compute_vad_probabilities(std::span<const float> pcm16k_mono,
                                                      const std::filesystem::path& vad_model_path,
                                                      const VadOptions& opts) {
+  (void)opts;
   constexpr size_t kFrameSamples = 512; // 32 ms @ 16 kHz
   const size_t num_frames = (pcm16k_mono.size() + kFrameSamples - 1) / kFrameSamples;
   if (num_frames == 0) return std::vector<float>{};
@@ -40,7 +41,6 @@ Result<std::vector<float>> compute_vad_probabilities(std::span<const float> pcm1
   }
 #else
   (void)vad_model_path;
-  (void)opts;
 #endif
 
   // Portable fallback: normalised short-time energy probability estimate

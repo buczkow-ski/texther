@@ -41,13 +41,13 @@ jobs:
         working-directory: native
         shell: pwsh
         run: |
-          cmake --preset ci-win-msvc
+          cmake --preset win-msvc
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build --preset ci-win-msvc --parallel
+          cmake --build --preset win-msvc --parallel
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ctest --preset ci-win-msvc --no-tests=error --output-on-failure
+          ctest --preset win-msvc --no-tests=error --output-on-failure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --install build/ci-win-msvc --config Release --component runtime --prefix ../dist/native
+          cmake --install build/win-msvc --config Release --component runtime --prefix ../dist/native
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify all Windows runtime binaries staged
         shell: pwsh
@@ -104,13 +104,13 @@ jobs:
       - name: Build & test native TextherHelper (macOS arm64 + x86_64 Metal)
         working-directory: native
         run: |
-          cmake --preset ci-mac-arm64
-          cmake --build --preset ci-mac-arm64 --parallel
-          ctest --preset ci-mac-arm64 --no-tests=error --output-on-failure
-          cmake --preset ci-mac-x64
-          cmake --build --preset ci-mac-x64 --parallel
+          cmake --preset mac-arm64
+          cmake --build --preset mac-arm64 --parallel
+          ctest --preset mac-arm64 --no-tests=error --output-on-failure
+          cmake --preset mac-x64
+          cmake --build --preset mac-x64 --parallel
       - name: Assemble macOS Universal runtime bundle
-        run: bash scripts/mac-universal.sh native/build/ci-mac-arm64 native/build/ci-mac-x64 dist/native
+        run: bash scripts/mac-universal.sh native/build/mac-arm64 native/build/mac-x64 dist/native
       - name: Build CEP bundle & macOS DMG/PKG installer
         run: |
           npm ci
