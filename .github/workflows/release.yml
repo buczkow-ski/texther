@@ -88,7 +88,7 @@ jobs:
             dist/release/*.zxp
 
   installer-mac:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -104,11 +104,11 @@ jobs:
       - name: Build & test native TextherHelper (macOS arm64 + x86_64 Metal)
         working-directory: native
         run: |
-          cmake --preset mac-arm64
-          cmake --build --preset mac-arm64 --parallel
-          ctest --preset mac-arm64 --no-tests=error --output-on-failure
           cmake --preset mac-x64
           cmake --build --preset mac-x64 --parallel
+          ctest --preset mac-x64 --no-tests=error --output-on-failure
+          cmake --preset mac-arm64
+          cmake --build --preset mac-arm64 --parallel
       - name: Assemble macOS Universal runtime bundle
         run: bash scripts/mac-universal.sh native/build/mac-arm64 native/build/mac-x64 dist/native
       - name: Build CEP bundle & macOS DMG/PKG installer

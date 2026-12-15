@@ -49,24 +49,24 @@ jobs:
           Get-ChildItem $dir | Select-Object Name, Length
 
   native-mac:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Ensure Ninja is installed
         run: command -v ninja >/dev/null || brew install ninja
-      - name: Configure & build macOS arm64 (Metal + WERROR)
-        working-directory: native
-        run: |
-          cmake --preset ci-mac-arm64
-          cmake --build --preset ci-mac-arm64 --parallel
-      - name: Run CTest on arm64 (enforce tests exist)
-        working-directory: native
-        run: ctest --preset ci-mac-arm64 --no-tests=error --output-on-failure
       - name: Configure & build macOS x86_64 (Metal + WERROR)
         working-directory: native
         run: |
           cmake --preset ci-mac-x64
           cmake --build --preset ci-mac-x64 --parallel
+      - name: Run CTest on x86_64 (enforce tests exist)
+        working-directory: native
+        run: ctest --preset ci-mac-x64 --no-tests=error --output-on-failure
+      - name: Configure & build macOS arm64 (Metal + WERROR)
+        working-directory: native
+        run: |
+          cmake --preset ci-mac-arm64
+          cmake --build --preset ci-mac-arm64 --parallel
       - name: Combine arm64 + x86_64 into Universal binary
         run: bash scripts/mac-universal.sh native/build/ci-mac-arm64 native/build/ci-mac-x64 dist/native
 

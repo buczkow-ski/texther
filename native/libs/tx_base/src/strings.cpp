@@ -68,8 +68,8 @@ std::string path_to_utf8(const std::filesystem::path& p) {
 std::string to_lower_ascii(std::string_view s) {
   std::string out;
   out.reserve(s.size());
-  for (unsigned char c : s) {
-    out.push_back(static_cast<char>(std::tolower(c)));
+  for (char ch : s) {
+    out.push_back(static_cast<char>(std::tolower(static_cast<unsigned char>(ch))));
   }
   return out;
 }
@@ -77,8 +77,8 @@ std::string to_lower_ascii(std::string_view s) {
 std::string to_upper_ascii(std::string_view s) {
   std::string out;
   out.reserve(s.size());
-  for (unsigned char c : s) {
-    out.push_back(static_cast<char>(std::toupper(c)));
+  for (char ch : s) {
+    out.push_back(static_cast<char>(std::toupper(static_cast<unsigned char>(ch))));
   }
   return out;
 }
